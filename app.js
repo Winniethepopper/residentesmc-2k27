@@ -1,4 +1,6 @@
 // Todo lo que se ve sale de datos/tienda.json, que se cambia desde el panel.
+import { abreVestidor } from './vestidor.js';
+
 const $ = (s, d = document) => d.querySelector(s), $$ = (s, d = document) => [...d.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const limite = (v) => Math.min(1, Math.max(0, v));
@@ -25,19 +27,26 @@ const enTab = (r, nick) => { const base = rgb(color(r.color)), claro = mezcla(ba
 // --- Contenido
 $$('[data-t]').forEach((e) => { e.textContent = textos[e.dataset.t] ?? ''; });
 $('#cifras').innerHTML = datos.cifras.map((c) => `<div class="cifra"><b data-n="${Number(c.valor)}">${Number(c.valor).toLocaleString('es-ES')}</b><span>${esc(c.texto)}</span></div>`).join('');
+$('#listaVida').innerHTML = (datos.vida ?? []).map((v) => `<article class="sube"><h3>${esc(v.titulo)}</h3><p>${esc(v.texto)}</p></article>`).join('');
+$('#pasos').innerHTML = (datos.pasos ?? []).map((v) => `<li class="sube"><h3>${esc(v.titulo)}</h3><p>${esc(v.texto)}</p></li>`).join('');
+for (const [caja, lista] of [['#vida', datos.vida], ['#lugares', datos.lugares], ['#entrar', datos.pasos]]) $(caja).hidden = !lista?.length;
+const foto = (u) => /^assets\/[a-z0-9_-]+\.(webp|png|jpg)$/i.test(u) ? u : 'assets/plaza.webp';
+$('#vistas').innerHTML = (datos.lugares ?? []).map((l, i) => `<img src="${foto(l.imagen)}" alt="${esc(l.titulo)}" width="1280" height="720" loading="lazy" ${i ? '' : 'class="ver"'}>`).join('');
+$('#paradas').innerHTML = (datos.lugares ?? []).map((l, i) => `<button type="button" aria-pressed="${!i}"><b>${esc(l.titulo)}</b><span>${esc(l.texto)}</span></button>`).join('');
+$$('#paradas button').forEach((b, i, todos) => { b.onclick = () => { todos.forEach((x, j) => x.setAttribute('aria-pressed', i === j)); $$('#vistas img').forEach((x, j) => x.classList.toggle('ver', i === j)); }; });
 $('#velas').innerHTML = rangos.map((r, i) => {
   const p = rangos.length > 1 ? i / (rangos.length - 1) : 1;
-  return `<article class="vela sube" style="--color:${color(r.color)};--alto:${Math.round(48 + p * 62)}px;--f:${(.8 + p * .75).toFixed(2)};--d:-${(i * .37).toFixed(2)}s">
+  return `<article class="vela sube" style="--color:${color(r.color)};--alto:${Math.round(70 + p * 150)}px;--f:${(1 + p * .8).toFixed(2)};--d:-${(i * .37).toFixed(2)}s">
     <div class="altar" aria-hidden="true"><div class="cera"><div class="llama"></div></div></div>
-    <h3>${esc(r.nombre)}</h3><p class="lema">${esc(r.lema)}</p>
+    <div class="vela-cuerpo"><h3>${esc(r.nombre)}</h3><p class="lema">${esc(r.lema)}</p>
     <div class="tab" data-tab="${i}" aria-label="Así se ve en la lista de jugadores"></div>
     <ul>${r.ventajas.map((v) => `<li>${esc(v)}</li>`).join('')}</ul>
-    <div class="compra-fila"><span class="precio">${precio(r.precio)}</span><button class="boton" type="button" data-compra="${i}" ${aj.tiendaAbierta ? '' : 'disabled'}>${aj.tiendaAbierta ? 'Comprar' : 'Tienda cerrada'}</button></div>
+    <div class="compra-fila"><span class="precio">${precio(r.precio)}</span><button class="boton" type="button" data-compra="${i}" ${aj.tiendaAbierta ? '' : 'disabled'}>${aj.tiendaAbierta ? 'Comprar' : 'Tienda cerrada'}</button></div></div>
   </article>`;
 }).join('');
 const niveles = (copia) => datos.niveles.map((n) => `<div class="nivel${copia ? ' copia' : ''}" ${copia ? 'aria-hidden="true"' : ''} style="--color:${color(n.color)}"><b>${esc(n.nombre)}</b><small>Nivel ${Number(n.nivel)}</small></div>`).join('');
 $('#cinta').innerHTML = niveles(false) + niveles(true);
-$('#listaNormas').innerHTML = datos.normas.map((n) => `<details name="normas"><summary>${esc(n.titulo)}</summary><p>${esc(n.texto)}</p></details>`).join('');
+$('#listaNormas').innerHTML = datos.normas.map((n) => `<details><summary>${esc(n.titulo)}</summary><p>${esc(n.texto)}</p></details>`).join('');
 const discord = enlace(aj.discord);
 if (discord) $$('.js-discord').forEach((a) => { a.href = discord; a.target = '_blank'; a.rel = 'noopener'; });
 else { $('#discord .js-discord').hidden = true; $('#sinDiscord').hidden = false; }
@@ -54,16 +63,18 @@ const pintaNick = () => $$('[data-tab]').forEach((e) => { e.innerHTML = enTab(ra
 nick.addEventListener('input', pintaNick); pintaNick();
 
 // --- Estado del servidor
+let avisa = () => {};
 async function estado() {
   const luz = $('#luz'), t = $('#estado');
-  if (!api) { t.textContent = aj.ip ? 'Entra con la IP' : 'Muy pronto abrimos las puertas'; return; }
+  if (!api) { t.textContent = aj.ip ? 'Entra con la IP' : 'La dirección está en Discord'; return; }
   try {
     const e = await (await fetch(api + '/api/estado', { signal: AbortSignal.timeout(6000) })).json();
-    luz.className = e.encendido ? 'si' : 'no';
+    avisa(!!e.vestidor); luz.className = e.encendido ? 'si' : 'no';
     t.textContent = e.encendido ? `${e.jugadores} de ${e.maximo} jugadores conectados` : 'Servidor apagado ahora mismo';
-  } catch { luz.className = ''; t.textContent = 'No se puede comprobar el estado'; }
+  } catch { avisa(false); luz.className = ''; t.textContent = 'No se puede comprobar el estado'; }
 }
-estado(); setInterval(() => document.hidden || estado(), 30000);
+abreVestidor({ api, quieto, toast, discord, alEntrar: (n) => { nick.value = n; pintaNick(); } }).then((f) => { avisa = f; estado(); }, () => { $('#vestidor').hidden = true; estado(); });
+setInterval(() => document.hidden || estado(), 30000);
 
 // --- Compra
 const dlg = $('#compra'), cuerpo = $('#compraCuerpo');
@@ -112,7 +123,8 @@ function hecho(r, n, codigo) {
 // --- Movimiento
 const barra = $('#barra'), portal = $('#portal'), cruce = $('#mundos');
 const avance = (e) => { const b = e.getBoundingClientRect(); return limite(-b.top / (b.height - innerHeight)); };
-const enlaces = $$('.nav a'), destinos = enlaces.map((a) => $(a.hash));
+const enlaces = $$('.nav a').filter((a) => !$(a.hash).hidden), destinos = enlaces.map((a) => $(a.hash));
+$$('.nav a').forEach((a) => { a.hidden = $(a.hash).hidden; });
 let enCola = false;
 function fotograma() {
   enCola = false;
@@ -120,7 +132,7 @@ function fotograma() {
   const p = limite(avance(portal) / .78), o = p * p * (3 - 2 * p);
   portal.style.setProperty('--o', o.toFixed(4)); portal.style.setProperty('--g', (p > 0 ? Math.sin(Math.min(1, p * 1.6) * Math.PI) : 0).toFixed(3));
   portal.classList.toggle('abriendo', p > 0); portal.classList.toggle('abierto', p >= .999);
-  $('.portada-pie').inert = p > .25; $('.ciudad-texto').inert = p < .6;
+  $('.portada').inert = p > .25;
   cruce.style.setProperty('--c', limite((avance(cruce) - .2) / .55).toFixed(4));
   let actual = -1; destinos.forEach((d, i) => { if (d.getBoundingClientRect().top < innerHeight * .4) actual = i; });
   if (innerHeight + scrollY > document.documentElement.scrollHeight - 5) actual = enlaces.length - 1;
@@ -143,7 +155,7 @@ const cambiaMenu = (si) => { nav.classList.toggle('abierta', si); menu.setAttrib
 menu.onclick = () => cambiaMenu(!nav.classList.contains('abierta')); nav.onclick = () => cambiaMenu(false);
 
 if (!quieto && matchMedia('(hover:hover) and (pointer:fine)').matches) $$('.vela').forEach((v) => {
-  v.addEventListener('pointermove', (e) => { const b = v.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height; for (const [k, s] of [['--mx', x * 100 + '%'], ['--my', y * 100 + '%'], ['--rx', (.5 - y) * 7 + 'deg'], ['--ry', (x - .5) * 9 + 'deg']]) v.style.setProperty(k, s); });
+  v.addEventListener('pointermove', (e) => { const b = v.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height; for (const [k, s] of [['--mx', x * 100 + '%'], ['--my', y * 100 + '%'], ['--rx', (.5 - y) * 4 + 'deg'], ['--ry', (x - .5) * 5 + 'deg']]) v.style.setProperty(k, s); });
   v.addEventListener('pointerleave', () => ['--mx', '--my', '--rx', '--ry'].forEach((k) => v.style.removeProperty(k)));
 });
 

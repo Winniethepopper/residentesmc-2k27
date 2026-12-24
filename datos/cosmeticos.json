@@ -1,0 +1,311 @@
+[
+ {
+  "id": "color_ceniza",
+  "hueco": "COLOR",
+  "nombre": "Ceniza",
+  "valor": "#9a9a9a",
+  "gratis": true
+ },
+ {
+  "id": "titulo_residente",
+  "hueco": "TITULO",
+  "nombre": "Residente",
+  "valor": "Residente",
+  "gratis": true
+ },
+ {
+  "id": "color_sangre",
+  "hueco": "COLOR",
+  "nombre": "Sangre",
+  "valor": "#b3202a"
+ },
+ {
+  "id": "prefijo_corona",
+  "hueco": "PREFIJO",
+  "nombre": "Corona",
+  "valor": "♛"
+ },
+ {
+  "id": "sufijo_calavera",
+  "hueco": "SUFIJO",
+  "nombre": "Calavera",
+  "valor": "☠",
+  "plano": "DEAD"
+ },
+ {
+  "id": "estela_almas",
+  "hueco": "PARTICULAS",
+  "nombre": "Estela de almas",
+  "valor": "SOUL",
+  "plano": "DEAD"
+ },
+ {
+  "id": "estela_cerezo",
+  "hueco": "PARTICULAS",
+  "nombre": "Estela de cerezo",
+  "valor": "CHERRY_LEAVES",
+  "plano": "ALIVE"
+ },
+ {
+  "id": "entrada_portal",
+  "hueco": "ENTRADA",
+  "nombre": "Llegada del abismo",
+  "valor": "REVERSE_PORTAL"
+ },
+ {
+  "id": "muerte_almas",
+  "hueco": "MUERTE",
+  "nombre": "Ultimo aliento",
+  "valor": "SCULK_SOUL"
+ },
+ {
+  "id": "regreso_totem",
+  "hueco": "RESURRECCION",
+  "nombre": "Regreso dorado",
+  "valor": "TOTEM_OF_UNDYING"
+ },
+ {
+  "id": "color_oro",
+  "hueco": "COLOR",
+  "nombre": "Oro viejo",
+  "valor": "#f0a830",
+  "coronas": 120
+ },
+ {
+  "id": "color_cielo",
+  "hueco": "COLOR",
+  "nombre": "Cielo",
+  "valor": "#6ec1ff",
+  "coronas": 80
+ },
+ {
+  "id": "color_esmeralda",
+  "hueco": "COLOR",
+  "nombre": "Esmeralda",
+  "valor": "#3ddc84",
+  "coronas": 80
+ },
+ {
+  "id": "color_rosa",
+  "hueco": "COLOR",
+  "nombre": "Rosa",
+  "valor": "#ff8ad1",
+  "coronas": 80
+ },
+ {
+  "id": "color_violeta",
+  "hueco": "COLOR",
+  "nombre": "Violeta",
+  "valor": "#a66bff",
+  "coronas": 80
+ },
+ {
+  "id": "color_menta",
+  "hueco": "COLOR",
+  "nombre": "Menta",
+  "valor": "#98f5d0"
+ },
+ {
+  "id": "color_lavanda",
+  "hueco": "COLOR",
+  "nombre": "Lavanda",
+  "valor": "#c9b6ff"
+ },
+ {
+  "id": "color_coral",
+  "hueco": "COLOR",
+  "nombre": "Coral",
+  "valor": "#ff7f66"
+ },
+ {
+  "id": "titulo_vecino",
+  "hueco": "TITULO",
+  "nombre": "Vecino ilustre",
+  "valor": "Vecino ilustre",
+  "coronas": 100
+ },
+ {
+  "id": "titulo_minero",
+  "hueco": "TITULO",
+  "nombre": "Alma de mina",
+  "valor": "Alma de mina",
+  "coronas": 100
+ },
+ {
+  "id": "titulo_cazador",
+  "hueco": "TITULO",
+  "nombre": "Cazador",
+  "valor": "Cazador",
+  "coronas": 100
+ },
+ {
+  "id": "titulo_magnate",
+  "hueco": "TITULO",
+  "nombre": "Magnate",
+  "valor": "Magnate",
+  "coronas": 300
+ },
+ {
+  "id": "titulo_superviviente",
+  "hueco": "TITULO",
+  "nombre": "Superviviente",
+  "valor": "Superviviente",
+  "coronas": 150
+ },
+ {
+  "id": "titulo_trasnochador",
+  "hueco": "TITULO",
+  "nombre": "Trasnochador",
+  "valor": "Trasnochador"
+ },
+ {
+  "id": "titulo_elegante",
+  "hueco": "TITULO",
+  "nombre": "Elegante",
+  "valor": "Elegante"
+ },
+ {
+  "id": "titulo_gala",
+  "hueco": "TITULO",
+  "nombre": "Rey de la gala",
+  "valor": "Rey de la gala"
+ },
+ {
+  "id": "prefijo_estrella",
+  "hueco": "PREFIJO",
+  "nombre": "Estrella",
+  "valor": "★",
+  "coronas": 60
+ },
+ {
+  "id": "prefijo_flor",
+  "hueco": "PREFIJO",
+  "nombre": "Flor",
+  "valor": "✿",
+  "coronas": 60
+ },
+ {
+  "id": "prefijo_espada",
+  "hueco": "PREFIJO",
+  "nombre": "Espada",
+  "valor": "🗡"
+ },
+ {
+  "id": "sufijo_estrella",
+  "hueco": "SUFIJO",
+  "nombre": "Destello",
+  "valor": "✦"
+ },
+ {
+  "id": "sufijo_rayo",
+  "hueco": "SUFIJO",
+  "nombre": "Rayo",
+  "valor": "⚡"
+ },
+ {
+  "id": "sufijo_corazon",
+  "hueco": "SUFIJO",
+  "nombre": "Corazón",
+  "valor": "❤",
+  "coronas": 60
+ },
+ {
+  "id": "estela_llama",
+  "hueco": "PARTICULAS",
+  "nombre": "Estela de fuego",
+  "valor": "FLAME",
+  "coronas": 250
+ },
+ {
+  "id": "estela_corazones",
+  "hueco": "PARTICULAS",
+  "nombre": "Estela de corazones",
+  "valor": "HEART",
+  "coronas": 250
+ },
+ {
+  "id": "estela_encanto",
+  "hueco": "PARTICULAS",
+  "nombre": "Estela arcana",
+  "valor": "ENCHANT",
+  "coronas": 200
+ },
+ {
+  "id": "estela_felicidad",
+  "hueco": "PARTICULAS",
+  "nombre": "Estela esmeralda",
+  "valor": "HAPPY_VILLAGER",
+  "coronas": 200
+ },
+ {
+  "id": "estela_notas",
+  "hueco": "PARTICULAS",
+  "nombre": "Estela de notas",
+  "valor": "NOTE"
+ },
+ {
+  "id": "estela_nieve",
+  "hueco": "PARTICULAS",
+  "nombre": "Estela de nieve",
+  "valor": "SNOWFLAKE"
+ },
+ {
+  "id": "estela_estrellas",
+  "hueco": "PARTICULAS",
+  "nombre": "Estela de estrellas",
+  "valor": "END_ROD"
+ },
+ {
+  "id": "estela_farol",
+  "hueco": "PARTICULAS",
+  "nombre": "Llama de ánima",
+  "valor": "SOUL_FIRE_FLAME"
+ },
+ {
+  "id": "entrada_fuegos",
+  "hueco": "ENTRADA",
+  "nombre": "Fuegos artificiales",
+  "valor": "FIREWORK"
+ },
+ {
+  "id": "entrada_nube",
+  "hueco": "ENTRADA",
+  "nombre": "Bocanada de nube",
+  "valor": "CLOUD",
+  "coronas": 120
+ },
+ {
+  "id": "entrada_llamas",
+  "hueco": "ENTRADA",
+  "nombre": "Entre llamas",
+  "valor": "FLAME",
+  "coronas": 180
+ },
+ {
+  "id": "muerte_corazones",
+  "hueco": "MUERTE",
+  "nombre": "Corazón roto",
+  "valor": "DAMAGE_INDICATOR"
+ },
+ {
+  "id": "muerte_humo",
+  "hueco": "MUERTE",
+  "nombre": "Humo",
+  "valor": "LARGE_SMOKE",
+  "coronas": 120
+ },
+ {
+  "id": "regreso_luz",
+  "hueco": "RESURRECCION",
+  "nombre": "Rayo de luz",
+  "valor": "END_ROD",
+  "coronas": 200
+ },
+ {
+  "id": "regreso_flores",
+  "hueco": "RESURRECCION",
+  "nombre": "Primavera",
+  "valor": "CHERRY_LEAVES",
+  "coronas": 150
+ }
+]
