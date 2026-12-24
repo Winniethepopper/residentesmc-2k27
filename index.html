@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ResidentesMC 2K27 · Survival RPG de Minecraft</title>
+<meta name="description" content="ResidentesMC 2K27: survival RPG de Minecraft en español. La ciudad de Velaria, el Inframundo y los rangos de apoyo del servidor.">
+<meta name="theme-color" content="#0f0d10">
+<meta property="og:title" content="ResidentesMC 2K27">
+<meta property="og:description" content="Una ciudad arriba. Otra debajo. Survival RPG de Minecraft en español.">
+<meta property="og:image" content="https://winniethepopper.github.io/residentesmc-2k27/assets/compartir.jpg">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preload" as="image" href="assets/emblema.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Grenze+Gotisch:wght@500;700&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="saltar" href="#rangos">Saltar a los rangos</a>
+<header class="barra" id="barra">
+  <div class="ancho barra-fila">
+    <a class="marca" href="#inicio"><img src="assets/icono.png" alt="" width="44" height="44"><span>ResidentesMC <b>2K27</b></span></a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#mundos">Los mundos</a><a href="#rangos">Rangos</a><a href="#niveles">Niveles</a><a href="#normas">Normas</a><a href="#discord">Discord</a>
+    </nav>
+    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="portal" id="portal" aria-label="Portada">
+    <div class="portal-fijo">
+      <div class="ciudad">
+        <img src="assets/velaria-panorama.webp" alt="Vista de Velaria: puerto, catedral, torre del reloj y barrios" width="1280" height="720">
+        <div class="ciudad-texto ancho">
+          <h2 data-t="ciudadTitulo"></h2>
+          <p data-t="ciudadTexto"></p>
+          <div class="tablon" id="tablon">
+            <div class="estado"><i id="luz"></i><span id="estado">Comprobando el servidor…</span></div>
+            <button class="ip" id="ip" type="button" hidden></button>
+            <span class="version" id="version"></span>
+          </div>
+        </div>
+      </div>
+      <div class="puerta izquierda"><div class="hoja"><div class="fondo"></div><div class="emblema"></div></div></div>
+      <div class="puerta derecha" aria-hidden="true"><div class="hoja"><div class="fondo"></div><div class="emblema"></div></div></div>
+      <div class="grieta" aria-hidden="true"></div>
+      <canvas id="ascuas" aria-hidden="true"></canvas>
+      <div class="portada-pie">
+        <h1><span class="solo-lector">ResidentesMC 2K27. </span><span data-t="lema"></span></h1>
+        <p data-t="entrada"></p>
+        <div class="botones"><a class="boton" href="#rangos">Ver los rangos</a><a class="boton linea js-discord" href="#discord">Entrar en Discord</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cifras"><div class="ancho" id="cifras"></div></section>
+
+  <section class="cruce" id="mundos" aria-label="Los dos mundos">
+    <div class="cruce-fijo">
+      <div class="mundo vivos"><div class="mundo-img"></div><div class="mundo-texto"><h2 data-t="vivosTitulo"></h2><p data-t="vivosTexto"></p></div></div>
+      <div class="mundo infra"><div class="mundo-img"></div><div class="mundo-texto"><h2 data-t="inframundoTitulo"></h2><p data-t="inframundoTexto"></p></div></div>
+      <div class="filo" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="rangos" id="rangos">
+    <div class="ancho">
+      <div class="cabecera sube"><h2 data-t="tiendaTitulo"></h2><p data-t="tiendaTexto"></p></div>
+      <div class="probador sube"><label for="nick">Escribe tu nick y mira cómo queda en cada rango</label><input id="nick" maxlength="16" autocomplete="off" spellcheck="false" placeholder="TuNick"></div>
+      <div class="velas" id="velas"></div>
+      <p class="limite" data-t="tiendaLimite"></p>
+    </div>
+  </section>
+
+  <section class="niveles" id="niveles"><div class="ancho"><div class="cabecera sube"><h2 data-t="nivelesTitulo"></h2><p data-t="nivelesTexto"></p></div></div><div class="cinta" id="cinta"></div></section>
+
+  <section class="normas" id="normas"><div class="ancho normas-rejilla"><h2 class="sube" data-t="normasTitulo"></h2><div id="listaNormas"></div></div></section>
+
+  <section class="discord" id="discord"><div class="ancho sube"><h2 data-t="discordTitulo"></h2><p data-t="discordTexto"></p><a class="boton js-discord" href="#discord">Entrar en Discord</a><p class="aviso-discord" id="sinDiscord" hidden>La invitación se publicará aquí muy pronto.</p></div></section>
+</main>
+
+<footer class="pie"><div class="ancho"><span>ResidentesMC 2K27</span><p>No es un producto oficial de Minecraft. No está aprobado por Mojang ni Microsoft, ni asociado a ellos.</p></div></footer>
+
+<dialog id="compra" aria-labelledby="compraTitulo">
+  <form method="dialog"><button class="cerrar" aria-label="Cerrar">✕</button></form>
+  <div id="compraCuerpo"></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<noscript><p style="padding:2rem;text-align:center">Esta página necesita JavaScript para mostrar los rangos y los precios.</p></noscript>
+<script src="app.js" type="module"></script>
+</body>
+</html>

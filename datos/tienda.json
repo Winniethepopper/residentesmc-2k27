@@ -1,0 +1,304 @@
+{
+  "ajustes": {
+    "tiendaAbierta": true,
+    "discord": "",
+    "ip": "",
+    "version": "Java 26.3",
+    "api": "",
+    "moneda": "€"
+  },
+  "textos": {
+    "lema": "Una ciudad arriba. Otra debajo.",
+    "entrada": "Survival RPG en Velaria: saca tu DNI, busca oficio y gánate un sitio. Si caes, despiertas en el Inframundo.",
+    "ciudadTitulo": "Velaria ya está encendida",
+    "ciudadTexto": "Puerto, mercado, catedral y barrios construidos bloque a bloque. Dentro hay paz; fuera de las murallas, no.",
+    "vivosTitulo": "Mundo de los Vivos",
+    "vivosTexto": "Trabaja en seis oficios, sube de rango, protege tu terreno y sigue una historia por episodios que se cuenta en la calle.",
+    "inframundoTitulo": "El Inframundo",
+    "inframundoTexto": "Quien pierde la vida cruza. Abajo se paga con almas, hay otra plaza y un altar. Volver es posible, pero hay que ganárselo.",
+    "tiendaTitulo": "Mantén viva la llama",
+    "tiendaTexto": "Seis rangos de apoyo, de la cera a la brasa. Lo que aportas se usa para mantener y mejorar el servidor.",
+    "tiendaLimite": "Los rangos son solo estética y reconocimiento. No dan vidas, almas, dinero, objetos ni ventaja sobre nadie.",
+    "nivelesTitulo": "Los que no se compran",
+    "nivelesTexto": "Veinte rangos que se ganan jugando, del nivel 0 al 120. Cada uno estrena su propio kit.",
+    "normasTitulo": "Normas de la ciudad",
+    "discordTitulo": "La plaza también está en Discord",
+    "discordTexto": "Anuncios, soporte, sugerencias y vecinos con los que salir de expedición.",
+    "pasosPago": "Abre un ticket de «Tienda» en nuestro Discord e indica este código. Un responsable te dirá cómo pagar. No envíes datos bancarios ni contraseñas por el chat."
+  },
+  "cifras": [
+    {
+      "valor": 378,
+      "texto": "vecinos con su rutina"
+    },
+    {
+      "valor": 153,
+      "texto": "misiones de historia"
+    },
+    {
+      "valor": 20,
+      "texto": "rangos por nivel"
+    },
+    {
+      "valor": 6,
+      "texto": "oficios"
+    }
+  ],
+  "rangos": [
+    {
+      "id": "portavela",
+      "nombre": "Portavela",
+      "prefijo": "Portavela",
+      "precio": 10,
+      "color": "#e9dcc0",
+      "peso": 110,
+      "lema": "Quien enciende su primera vela y camina con ella por la ciudad.",
+      "ventajas": [
+        "Insignia Portavela en el chat y en la lista de jugadores",
+        "Tu nombre en color cera",
+        "Rol propio en Discord",
+        "Acceso a la Sala de las Velas"
+      ],
+      "enlacePago": "",
+      "visible": true
+    },
+    {
+      "id": "farolero",
+      "nombre": "Farolero",
+      "prefijo": "Farolero",
+      "precio": 20,
+      "color": "#f3cf8a",
+      "peso": 125,
+      "lema": "Quien ilumina las calles para que otros no se pierdan.",
+      "ventajas": [
+        "Insignia Farolero y nombre ámbar claro",
+        "Por encima de Portavela en la lista de jugadores",
+        "Rol propio en Discord",
+        "Acceso a la Sala de las Velas"
+      ],
+      "enlacePago": "",
+      "visible": true
+    },
+    {
+      "id": "guardian",
+      "nombre": "Guardián del Cirio",
+      "prefijo": "Guardián",
+      "precio": 40,
+      "color": "#f2ab5c",
+      "peso": 145,
+      "lema": "Quien vela la llama desde los Montes del Cirio.",
+      "ventajas": [
+        "Insignia Guardián y nombre ámbar",
+        "Rol propio en Discord y Sala de las Velas",
+        "Mención en los agradecimientos"
+      ],
+      "enlacePago": "",
+      "visible": true
+    },
+    {
+      "id": "linaje",
+      "nombre": "Linaje del Barrio Alto",
+      "prefijo": "Linaje",
+      "precio": 60,
+      "color": "#e8833f",
+      "peso": 165,
+      "lema": "Quien entra en las familias con apellido y escudo.",
+      "ventajas": [
+        "Insignia Linaje y nombre naranja brasa",
+        "Todo lo de Guardián en Discord",
+        "Adelantos visuales del proyecto"
+      ],
+      "enlacePago": "",
+      "visible": true
+    },
+    {
+      "id": "custodio",
+      "nombre": "Custodio de las Tres Velas",
+      "prefijo": "Custodio",
+      "precio": 80,
+      "color": "#dc5f3c",
+      "peso": 185,
+      "lema": "Quien responde de las Tres Velas de la plaza, símbolo de la ciudad.",
+      "ventajas": [
+        "Insignia Custodio y nombre rojo brasa",
+        "Todo lo de Linaje en Discord",
+        "Voto consultivo en decisiones estéticas"
+      ],
+      "enlacePago": "",
+      "visible": true
+    },
+    {
+      "id": "heredero",
+      "nombre": "Heredero de la Última Llama",
+      "prefijo": "Heredero",
+      "precio": 100,
+      "color": "#c93c3c",
+      "peso": 205,
+      "lema": "Quien recibe la llama de la Catedral. No hay rango por encima.",
+      "ventajas": [
+        "Insignia Heredero y nombre rojo llama",
+        "El primero entre los rangos de apoyo",
+        "Todo lo de Custodio en Discord",
+        "Lugar propio en el salón de la fama"
+      ],
+      "enlacePago": "",
+      "visible": true
+    }
+  ],
+  "niveles": [
+    {
+      "nombre": "Novato",
+      "color": "#8fbf7f",
+      "nivel": 0
+    },
+    {
+      "nombre": "Aprendiz",
+      "color": "#b0b7bf",
+      "nivel": 5
+    },
+    {
+      "nombre": "Explorador",
+      "color": "#6fc2a8",
+      "nivel": 10
+    },
+    {
+      "nombre": "Residente",
+      "color": "#e0b36a",
+      "nivel": 16
+    },
+    {
+      "nombre": "Trabajador",
+      "color": "#d98e4a",
+      "nivel": 22
+    },
+    {
+      "nombre": "Artesano",
+      "color": "#c9a36a",
+      "nivel": 28
+    },
+    {
+      "nombre": "Profesional",
+      "color": "#5fa8e6",
+      "nivel": 34
+    },
+    {
+      "nombre": "Mercader",
+      "color": "#7bc67e",
+      "nivel": 40
+    },
+    {
+      "nombre": "Veterano",
+      "color": "#f2d25c",
+      "nivel": 46
+    },
+    {
+      "nombre": "Centinela",
+      "color": "#8fa3b8",
+      "nivel": 52
+    },
+    {
+      "nombre": "Experto",
+      "color": "#f0a830",
+      "nivel": 58
+    },
+    {
+      "nombre": "Farolero",
+      "color": "#ffb347",
+      "nivel": 64
+    },
+    {
+      "nombre": "Élite",
+      "color": "#58d6e8",
+      "nivel": 70
+    },
+    {
+      "nombre": "Cronista",
+      "color": "#d8c8a8",
+      "nivel": 76
+    },
+    {
+      "nombre": "Distinguido",
+      "color": "#c58bf2",
+      "nivel": 82
+    },
+    {
+      "nombre": "Consejero",
+      "color": "#9fb4ff",
+      "nivel": 88
+    },
+    {
+      "nombre": "Veterano de Élite",
+      "color": "#4f8dff",
+      "nivel": 94
+    },
+    {
+      "nombre": "Campanero",
+      "color": "#ffd76a",
+      "nivel": 101
+    },
+    {
+      "nombre": "Leyenda",
+      "color": "#ff8a5c",
+      "nivel": 109
+    },
+    {
+      "nombre": "Residente Supremo",
+      "color": "#ff5c6c",
+      "nivel": 120
+    }
+  ],
+  "normas": [
+    {
+      "titulo": "Respeto",
+      "texto": "Aquí se viene a pasarlo bien. Insultos, acoso y amenazas, no. Picarse jugando vale; ir a por la persona, no."
+    },
+    {
+      "titulo": "Nada de odio",
+      "texto": "Racismo, homofobia, machismo o burlas por una discapacidad: tolerancia cero."
+    },
+    {
+      "titulo": "Vida privada",
+      "texto": "No se cuentan datos reales de nadie: nombre, dirección, teléfono, fotos."
+    },
+    {
+      "titulo": "Sin trampas",
+      "texto": "Ni rayos X, ni volar, ni autoclic, ni macros. Los mods que solo cambian cómo se ve el juego están permitidos."
+    },
+    {
+      "titulo": "Los fallos se avisan",
+      "texto": "Quien avisa de un fallo no tiene castigo. Quien lo aprovecha, sí, y pierde lo ganado."
+    },
+    {
+      "titulo": "Una persona, una historia",
+      "texto": "No uses otra cuenta para esquivar una espera o una sanción. Compartir casa o conexión no es ninguna falta."
+    },
+    {
+      "titulo": "Lo ajeno no se toca",
+      "texto": "No se destroza ni se vacía la casa de nadie, esté protegida o no."
+    },
+    {
+      "titulo": "Pelear, fuera",
+      "texto": "Fuera de la ciudad hay PvP. Perseguir siempre al mismo, o esperarle donde aparece, no."
+    },
+    {
+      "titulo": "Tratos limpios",
+      "texto": "Usa /trade y /ah. Prometer algo y no darlo es estafar."
+    },
+    {
+      "titulo": "Sin spam",
+      "texto": "No repitas mensajes, no escribas todo en mayúsculas y no anuncies otros servidores."
+    },
+    {
+      "titulo": "Que vaya fluido",
+      "texto": "Nada hecho para dar tirones. Si una granja molesta, el equipo la apaga y te avisa."
+    },
+    {
+      "titulo": "Nombres y DNI",
+      "texto": "Ningún nombre puede ofender ni hacerse pasar por el equipo."
+    },
+    {
+      "titulo": "El equipo",
+      "texto": "Juega con las mismas normas y todo lo que hace queda apuntado. Una sanción siempre se puede reclamar."
+    }
+  ]
+}
