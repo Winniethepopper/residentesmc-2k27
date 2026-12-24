@@ -48,12 +48,19 @@ const D = {
   nota: ['...aaaa.', '...aaaa.', '...a..a.', '...a..a.', '.aaa.aaa', '.aaa.aaa', '.aa..aa.', '........'],
   humo: ['..aaa...', '.aabaaa.', 'aabbbaaa', 'abbbbbaa', 'aabbbbaa', '.aabbaa.', '..aaaa..', '........'],
   alma: ['..aaa...', '.abbba..', '.acbca..', '.abbbaa.', '..abbba.', '..aabba.', '....aa..', '.....a..'],
+  gota: ['...a....', '...a....', '..aba...', '..aba...', '.abbba..', '.abcba..', '..aaa...', '........'],
+  burbuja: ['..aaaa..', '.a....a.', 'a.cc...a', 'a.c....a', 'a......a', 'a......a', '.a....a.', '..aaaa..'],
+  rayo: ['....ab..', '...ab...', '..ab....', '.abbbb..', '...ab...', '..ab....', '.ab.....', '........'],
+  punto: ['........', '........', '...aa...', '..abba..', '..abba..', '...aa...', '........', '........'],
   signo: ['.aaaa...', '.a......', '.aaa....', '.a.a.aa.', '...a..a.', '..aa.aa.', '.....a..', '........'],
 };
 const QUE = { // dibujo, tonos, subida, vaivén, tamaño
   FLAME: ['llama', '#ff7a1c #ffc23d #fff3b0', 26, 4, 3], SOUL_FIRE_FLAME: ['llama', '#1fa7b8 #5fe6ec #e4ffff', 26, 4, 3], SOUL: ['alma', '#4a8f94 #9fe3e0 #1c4447', 22, 10, 3], SCULK_SOUL: ['alma', '#1d8f96 #4fe0dc #062c33', 30, 14, 3.4],
   CHERRY_LEAVES: ['petalo', '#e58ab8 #ffc4e0', -20, 22, 2.6], HEART: ['corazon', '#a0141c #ff4048', 24, 6, 3], DAMAGE_INDICATOR: ['corazon', '#4a080c #a5161e', 12, 20, 2.6], ENCHANT: ['signo', '#d9d2f2', 18, 12, 2.6], HAPPY_VILLAGER: ['chispa', '#2fae4a #58e070 #d6ffd9', 14, 10, 3.4],
   NOTE: ['nota', '#6bd84f', 26, 10, 3], SNOWFLAKE: ['copo', '#cfe9ff #ffffff', -16, 12, 2.6], END_ROD: ['chispa', '#d8cfe8 #ffffff #ffffff', 18, 8, 3.2], REVERSE_PORTAL: ['chispa', '#7a28c8 #b45cff #f0d0ff', 34, 14, 3], FIREWORK: ['chispa', '#ffd24a #fff3c0 #ffffff', 20, 40, 3.2],
+  COPPER_FIRE_FLAME: ['llama', '#2f9e6b #6fe3a1 #eafff0', 26, 4, 3], ELECTRIC_SPARK: ['rayo', '#7fd4ff #f4fdff', 10, 34, 2.8], FIREFLY: ['punto', '#b7e04a #fbffb0', 12, 26, 3.2], PORTAL: ['punto', '#5b1fa8 #b56bff', -22, 18, 3],
+  DOLPHIN: ['gota', '#3f8fd6 #9ed8ff #ffffff', 8, 22, 2.8], DRIPPING_HONEY: ['gota', '#d98a12 #ffc24a #fff0b8', -30, 2, 2.8], CRIMSON_SPORE: ['punto', '#8f2230 #e0525e', -8, 24, 2.6], GLOW: ['chispa', '#2fb9a5 #8ffbe6 #ffffff', 14, 14, 3.2],
+  SQUID_INK: ['humo', '#0d0c12 #2b2838', 16, 26, 3.8], WHITE_ASH: ['punto', '#a9a5a2 #e8e5e2', -14, 20, 2.4], BUBBLE_POP: ['burbuja', '#8fd0ff #8fd0ff #ffffff', 24, 16, 3], LAVA: ['punto', '#d9400f #ffb03a', 30, 34, 3.6],
   CLOUD: ['humo', '#dcdcdc #ffffff', 12, 22, 3.6], LARGE_SMOKE: ['humo', '#2a272b #4d484f', 30, 12, 3.8], TOTEM_OF_UNDYING: ['chispa', '#5fd34a #f2e25a #fffbd0', 40, 34, 3.4],
 };
 const sellos = new Map();

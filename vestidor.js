@@ -1,5 +1,5 @@
 // El vestidor: probarse todo sin cuenta, y con la cuenta del servidor ponérselo de verdad.
-import { Muneco, dibujo } from './muneco.js';
+import { Muneco, dibujo } from './muneco.js?v=3';
 
 const $ = (s, d = document) => d.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -71,7 +71,8 @@ export async function abreVestidor({ api, quieto, toast, discord, alEntrar }) {
   }
   function estadoDe(c) {
     if (yo ? c.mio : c.gratis) return lleva(c.hueco) === c.id && !(c.hueco in prueba) ? 'Puesto' : yo ? 'Tuyo' : 'Gratis';
-    return c.coronas ? `${c.coronas} coronas` : 'Se gana jugando';
+    // De dónde sale lo que no tiene precio solo lo sabe la muestra: el juego no lo cuenta.
+    return c.coronas ? `${c.coronas} coronas` : muestra.find((m) => m.id === c.id)?.origen ?? 'Se consigue en el juego';
   }
   function icono(c) {
     if (c.hueco === 'COLOR') return `<i class="muestra" style="background:${/^#[0-9a-f]{6}$/i.test(c.valor) ? c.valor : '#fff'}"></i>`;

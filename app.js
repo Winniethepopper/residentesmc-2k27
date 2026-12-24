@@ -1,5 +1,5 @@
 // Todo lo que se ve sale de datos/tienda.json, que se cambia desde el panel.
-import { abreVestidor } from './vestidor.js';
+import { abreVestidor } from './vestidor.js?v=3';
 
 const $ = (s, d = document) => d.querySelector(s), $$ = (s, d = document) => [...d.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);

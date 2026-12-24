@@ -17,52 +17,60 @@
   "id": "color_sangre",
   "hueco": "COLOR",
   "nombre": "Sangre",
-  "valor": "#b3202a"
+  "valor": "#b3202a",
+  "origen": "Lo regala el equipo"
  },
  {
   "id": "prefijo_corona",
   "hueco": "PREFIJO",
   "nombre": "Corona",
-  "valor": "♛"
+  "valor": "♛",
+  "origen": "Lo regala el equipo"
  },
  {
   "id": "sufijo_calavera",
   "hueco": "SUFIJO",
   "nombre": "Calavera",
   "valor": "☠",
-  "plano": "DEAD"
+  "plano": "DEAD",
+  "origen": "Lo regala el equipo"
  },
  {
   "id": "estela_almas",
   "hueco": "PARTICULAS",
   "nombre": "Estela de almas",
   "valor": "SOUL",
-  "plano": "DEAD"
+  "plano": "DEAD",
+  "origen": "Lo regala el equipo"
  },
  {
   "id": "estela_cerezo",
   "hueco": "PARTICULAS",
   "nombre": "Estela de cerezo",
   "valor": "CHERRY_LEAVES",
-  "plano": "ALIVE"
+  "plano": "ALIVE",
+  "origen": "Lo regala el equipo"
  },
  {
   "id": "entrada_portal",
   "hueco": "ENTRADA",
   "nombre": "Llegada del abismo",
-  "valor": "REVERSE_PORTAL"
+  "valor": "REVERSE_PORTAL",
+  "origen": "Lo regala el equipo"
  },
  {
   "id": "muerte_almas",
   "hueco": "MUERTE",
   "nombre": "Ultimo aliento",
-  "valor": "SCULK_SOUL"
+  "valor": "SCULK_SOUL",
+  "origen": "Lo regala el equipo"
  },
  {
   "id": "regreso_totem",
   "hueco": "RESURRECCION",
   "nombre": "Regreso dorado",
-  "valor": "TOTEM_OF_UNDYING"
+  "valor": "TOTEM_OF_UNDYING",
+  "origen": "Lo regala el equipo"
  },
  {
   "id": "color_oro",
@@ -103,19 +111,22 @@
   "id": "color_menta",
   "hueco": "COLOR",
   "nombre": "Menta",
-  "valor": "#98f5d0"
+  "valor": "#98f5d0",
+  "origen": "Caja de Gala"
  },
  {
   "id": "color_lavanda",
   "hueco": "COLOR",
   "nombre": "Lavanda",
-  "valor": "#c9b6ff"
+  "valor": "#c9b6ff",
+  "origen": "Caja de Gala"
  },
  {
   "id": "color_coral",
   "hueco": "COLOR",
   "nombre": "Coral",
-  "valor": "#ff7f66"
+  "valor": "#ff7f66",
+  "origen": "Caja de Gala"
  },
  {
   "id": "titulo_vecino",
@@ -156,19 +167,22 @@
   "id": "titulo_trasnochador",
   "hueco": "TITULO",
   "nombre": "Trasnochador",
-  "valor": "Trasnochador"
+  "valor": "Trasnochador",
+  "origen": "Caja de Gala"
  },
  {
   "id": "titulo_elegante",
   "hueco": "TITULO",
   "nombre": "Elegante",
-  "valor": "Elegante"
+  "valor": "Elegante",
+  "origen": "Caja de Gala"
  },
  {
   "id": "titulo_gala",
   "hueco": "TITULO",
   "nombre": "Rey de la gala",
-  "valor": "Rey de la gala"
+  "valor": "Rey de la gala",
+  "origen": "Caja de Gala"
  },
  {
   "id": "prefijo_estrella",
@@ -188,19 +202,22 @@
   "id": "prefijo_espada",
   "hueco": "PREFIJO",
   "nombre": "Espada",
-  "valor": "🗡"
+  "valor": "🗡",
+  "origen": "Caja de Gala"
  },
  {
   "id": "sufijo_estrella",
   "hueco": "SUFIJO",
   "nombre": "Destello",
-  "valor": "✦"
+  "valor": "✦",
+  "origen": "Caja de Gala"
  },
  {
   "id": "sufijo_rayo",
   "hueco": "SUFIJO",
   "nombre": "Rayo",
-  "valor": "⚡"
+  "valor": "⚡",
+  "origen": "Caja de Gala"
  },
  {
   "id": "sufijo_corazon",
@@ -241,31 +258,36 @@
   "id": "estela_notas",
   "hueco": "PARTICULAS",
   "nombre": "Estela de notas",
-  "valor": "NOTE"
+  "valor": "NOTE",
+  "origen": "Caja de Gala"
  },
  {
   "id": "estela_nieve",
   "hueco": "PARTICULAS",
   "nombre": "Estela de nieve",
-  "valor": "SNOWFLAKE"
+  "valor": "SNOWFLAKE",
+  "origen": "Caja de Gala"
  },
  {
   "id": "estela_estrellas",
   "hueco": "PARTICULAS",
   "nombre": "Estela de estrellas",
-  "valor": "END_ROD"
+  "valor": "END_ROD",
+  "origen": "Caja de Gala"
  },
  {
   "id": "estela_farol",
   "hueco": "PARTICULAS",
   "nombre": "Llama de ánima",
-  "valor": "SOUL_FIRE_FLAME"
+  "valor": "SOUL_FIRE_FLAME",
+  "origen": "Caja de las Almas"
  },
  {
   "id": "entrada_fuegos",
   "hueco": "ENTRADA",
   "nombre": "Fuegos artificiales",
-  "valor": "FIREWORK"
+  "valor": "FIREWORK",
+  "origen": "Caja de Gala"
  },
  {
   "id": "entrada_nube",
@@ -285,7 +307,8 @@
   "id": "muerte_corazones",
   "hueco": "MUERTE",
   "nombre": "Corazón roto",
-  "valor": "DAMAGE_INDICATOR"
+  "valor": "DAMAGE_INDICATOR",
+  "origen": "Caja de Gala"
  },
  {
   "id": "muerte_humo",
@@ -306,6 +329,391 @@
   "hueco": "RESURRECCION",
   "nombre": "Primavera",
   "valor": "CHERRY_LEAVES",
+  "coronas": 150
+ },
+ {
+  "id": "color_turquesa",
+  "hueco": "COLOR",
+  "nombre": "Turquesa",
+  "valor": "#2ec4b6",
+  "coronas": 80
+ },
+ {
+  "id": "color_lima",
+  "hueco": "COLOR",
+  "nombre": "Lima",
+  "valor": "#b6e34b",
+  "coronas": 80
+ },
+ {
+  "id": "color_fuego",
+  "hueco": "COLOR",
+  "nombre": "Fuego",
+  "valor": "#ff5a1f",
+  "coronas": 80
+ },
+ {
+  "id": "color_hielo",
+  "hueco": "COLOR",
+  "nombre": "Hielo",
+  "valor": "#bfefff",
+  "coronas": 80
+ },
+ {
+  "id": "color_marino",
+  "hueco": "COLOR",
+  "nombre": "Azul marino",
+  "valor": "#4a7dff",
+  "coronas": 80
+ },
+ {
+  "id": "color_vino",
+  "hueco": "COLOR",
+  "nombre": "Vino",
+  "valor": "#a83a5c",
+  "coronas": 80
+ },
+ {
+  "id": "color_melocoton",
+  "hueco": "COLOR",
+  "nombre": "Melocotón",
+  "valor": "#ffbe98",
+  "coronas": 80
+ },
+ {
+  "id": "color_cobre",
+  "hueco": "COLOR",
+  "nombre": "Cobre",
+  "valor": "#d08358",
+  "coronas": 80
+ },
+ {
+  "id": "titulo_capitan",
+  "hueco": "TITULO",
+  "nombre": "Lobo de mar",
+  "valor": "Lobo de mar",
+  "coronas": 120
+ },
+ {
+  "id": "titulo_herrero",
+  "hueco": "TITULO",
+  "nombre": "Maestro herrero",
+  "valor": "Maestro herrero",
+  "coronas": 120
+ },
+ {
+  "id": "titulo_jardinero",
+  "hueco": "TITULO",
+  "nombre": "Mano verde",
+  "valor": "Mano verde",
+  "coronas": 100
+ },
+ {
+  "id": "titulo_farero",
+  "hueco": "TITULO",
+  "nombre": "Farero",
+  "valor": "Farero",
+  "coronas": 100
+ },
+ {
+  "id": "titulo_noctambulo",
+  "hueco": "TITULO",
+  "nombre": "Hijo de la noche",
+  "valor": "Hijo de la noche",
+  "coronas": 150
+ },
+ {
+  "id": "titulo_coleccionista",
+  "hueco": "TITULO",
+  "nombre": "Coleccionista",
+  "valor": "Coleccionista",
+  "coronas": 200
+ },
+ {
+  "id": "titulo_intocable",
+  "hueco": "TITULO",
+  "nombre": "Intocable",
+  "valor": "Intocable",
+  "coronas": 250
+ },
+ {
+  "id": "titulo_ausente",
+  "hueco": "TITULO",
+  "nombre": "Fuera de la lista",
+  "valor": "Fuera de la lista",
+  "coronas": 300
+ },
+ {
+  "id": "prefijo_sol",
+  "hueco": "PREFIJO",
+  "nombre": "Sol",
+  "valor": "☀",
+  "coronas": 60
+ },
+ {
+  "id": "prefijo_luna",
+  "hueco": "PREFIJO",
+  "nombre": "Luna",
+  "valor": "☾",
+  "coronas": 60
+ },
+ {
+  "id": "prefijo_ancla",
+  "hueco": "PREFIJO",
+  "nombre": "Ancla",
+  "valor": "⚓",
+  "coronas": 60
+ },
+ {
+  "id": "prefijo_espadas",
+  "hueco": "PREFIJO",
+  "nombre": "Espadas cruzadas",
+  "valor": "⚔",
+  "coronas": 80
+ },
+ {
+  "id": "prefijo_copo",
+  "hueco": "PREFIJO",
+  "nombre": "Copo",
+  "valor": "❄",
+  "coronas": 60
+ },
+ {
+  "id": "prefijo_lis",
+  "hueco": "PREFIJO",
+  "nombre": "Flor de lis",
+  "valor": "⚜",
+  "coronas": 80
+ },
+ {
+  "id": "prefijo_nota",
+  "hueco": "PREFIJO",
+  "nombre": "Nota",
+  "valor": "♪",
+  "coronas": 60
+ },
+ {
+  "id": "prefijo_diamante",
+  "hueco": "PREFIJO",
+  "nombre": "Diamante",
+  "valor": "◆",
+  "coronas": 80
+ },
+ {
+  "id": "sufijo_luna",
+  "hueco": "SUFIJO",
+  "nombre": "Media luna",
+  "valor": "☽",
+  "coronas": 60
+ },
+ {
+  "id": "sufijo_flor",
+  "hueco": "SUFIJO",
+  "nombre": "Flor",
+  "valor": "❀",
+  "coronas": 60
+ },
+ {
+  "id": "sufijo_trebol",
+  "hueco": "SUFIJO",
+  "nombre": "Trébol",
+  "valor": "♣",
+  "coronas": 60
+ },
+ {
+  "id": "sufijo_pica",
+  "hueco": "SUFIJO",
+  "nombre": "Pica",
+  "valor": "♠",
+  "coronas": 60
+ },
+ {
+  "id": "sufijo_cometa",
+  "hueco": "SUFIJO",
+  "nombre": "Cometa",
+  "valor": "☄",
+  "coronas": 80
+ },
+ {
+  "id": "sufijo_infinito",
+  "hueco": "SUFIJO",
+  "nombre": "Infinito",
+  "valor": "∞",
+  "coronas": 80
+ },
+ {
+  "id": "sufijo_musica",
+  "hueco": "SUFIJO",
+  "nombre": "Melodía",
+  "valor": "♫",
+  "coronas": 60
+ },
+ {
+  "id": "estela_cobre",
+  "hueco": "PARTICULAS",
+  "nombre": "Llama de cobre",
+  "valor": "COPPER_FIRE_FLAME",
+  "coronas": 250
+ },
+ {
+  "id": "estela_chispas",
+  "hueco": "PARTICULAS",
+  "nombre": "Estela eléctrica",
+  "valor": "ELECTRIC_SPARK",
+  "coronas": 250
+ },
+ {
+  "id": "estela_luciernagas",
+  "hueco": "PARTICULAS",
+  "nombre": "Luciérnagas",
+  "valor": "FIREFLY",
+  "coronas": 250
+ },
+ {
+  "id": "estela_portal",
+  "hueco": "PARTICULAS",
+  "nombre": "Polvo de portal",
+  "valor": "PORTAL",
+  "coronas": 200
+ },
+ {
+  "id": "estela_mar",
+  "hueco": "PARTICULAS",
+  "nombre": "Estela de mar",
+  "valor": "DOLPHIN",
+  "coronas": 200
+ },
+ {
+  "id": "estela_miel",
+  "hueco": "PARTICULAS",
+  "nombre": "Gotas de miel",
+  "valor": "DRIPPING_HONEY",
+  "coronas": 200
+ },
+ {
+  "id": "estela_esporas",
+  "hueco": "PARTICULAS",
+  "nombre": "Esporas carmesí",
+  "valor": "CRIMSON_SPORE",
+  "coronas": 200
+ },
+ {
+  "id": "estela_brillo",
+  "hueco": "PARTICULAS",
+  "nombre": "Brillo abisal",
+  "valor": "GLOW",
+  "coronas": 250
+ },
+ {
+  "id": "entrada_chispazo",
+  "hueco": "ENTRADA",
+  "nombre": "Chispazo",
+  "valor": "ELECTRIC_SPARK",
+  "coronas": 150
+ },
+ {
+  "id": "entrada_corazones",
+  "hueco": "ENTRADA",
+  "nombre": "Con cariño",
+  "valor": "HEART",
+  "coronas": 150
+ },
+ {
+  "id": "entrada_notas",
+  "hueco": "ENTRADA",
+  "nombre": "Con música",
+  "valor": "NOTE",
+  "coronas": 150
+ },
+ {
+  "id": "entrada_nieve",
+  "hueco": "ENTRADA",
+  "nombre": "Ventisca",
+  "valor": "SNOWFLAKE",
+  "coronas": 150
+ },
+ {
+  "id": "entrada_cerezo",
+  "hueco": "ENTRADA",
+  "nombre": "Lluvia de cerezo",
+  "valor": "CHERRY_LEAVES",
+  "coronas": 180
+ },
+ {
+  "id": "entrada_estrellas",
+  "hueco": "ENTRADA",
+  "nombre": "Bajado del cielo",
+  "valor": "END_ROD",
+  "coronas": 200
+ },
+ {
+  "id": "muerte_tinta",
+  "hueco": "MUERTE",
+  "nombre": "Mancha de tinta",
+  "valor": "SQUID_INK",
+  "coronas": 120
+ },
+ {
+  "id": "muerte_ceniza",
+  "hueco": "MUERTE",
+  "nombre": "Hecho cenizas",
+  "valor": "WHITE_ASH",
+  "coronas": 120
+ },
+ {
+  "id": "muerte_pompa",
+  "hueco": "MUERTE",
+  "nombre": "Pompa rota",
+  "valor": "BUBBLE_POP",
+  "coronas": 120
+ },
+ {
+  "id": "muerte_lava",
+  "hueco": "MUERTE",
+  "nombre": "Salpicadura de lava",
+  "valor": "LAVA",
+  "coronas": 180
+ },
+ {
+  "id": "muerte_portal",
+  "hueco": "MUERTE",
+  "nombre": "Tragado por el portal",
+  "valor": "REVERSE_PORTAL",
+  "coronas": 180
+ },
+ {
+  "id": "regreso_fenix",
+  "hueco": "RESURRECCION",
+  "nombre": "Fénix",
+  "valor": "FLAME",
+  "coronas": 220
+ },
+ {
+  "id": "regreso_almas",
+  "hueco": "RESURRECCION",
+  "nombre": "Vuelta de las almas",
+  "valor": "SOUL_FIRE_FLAME",
+  "coronas": 220
+ },
+ {
+  "id": "regreso_fuegos",
+  "hueco": "RESURRECCION",
+  "nombre": "Volver a lo grande",
+  "valor": "FIREWORK",
+  "coronas": 220
+ },
+ {
+  "id": "regreso_luciernagas",
+  "hueco": "RESURRECCION",
+  "nombre": "Luz en la noche",
+  "valor": "FIREFLY",
+  "coronas": 180
+ },
+ {
+  "id": "regreso_corazon",
+  "hueco": "RESURRECCION",
+  "nombre": "Otra oportunidad",
+  "valor": "HEART",
   "coronas": 150
  }
 ]
