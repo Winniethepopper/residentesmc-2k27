@@ -47,8 +47,15 @@ $('#velas').innerHTML = rangos.map((r, i) => {
 }).join('');
 const kits = (datos.kits ?? []).filter((k) => k.visible !== false);
 $('#kits').hidden = !kits.length;
-$('#estante').innerHTML = kits.map((k, i) => `<article class="kit sube" style="--color:${color(k.color)}"><h3>${esc(k.nombre)}</h3><p class="lema">${esc(k.lema)}</p><ul>${k.contenido.map((v) => `<li>${esc(v)}</li>`).join('')}</ul>
-  <div class="compra-fila"><span class="precio">${precio(k.precio)}</span><button class="boton linea" type="button" data-kit="${i}" ${aj.tiendaAbierta ? '' : 'disabled'}>${aj.tiendaAbierta ? 'Comprar' : 'Tienda cerrada'}</button></div></article>`).join('');
+// Lo exclusivo se escribe «Nombre: lo que hace».
+const reliquia = (v) => { const [, n, t] = /^([^:]+):\s*(.+)$/.exec(v) ?? [, v, '']; return `<li><b>${esc(n)}</b>${t ? ' ' + esc(t[0].toUpperCase() + t.slice(1)) : ''}</li>`; };
+$('#estante').innerHTML = kits.map((k, i) => {
+  const unico = k.exclusivo?.length ? `<p class="sello">Solo en este kit</p><ul class="reliquias">${k.exclusivo.map(reliquia).join('')}</ul>` : '', joya = !!k.imagen;
+  const poderes = k.poderes?.length ? `<ol class="poderes">${k.poderes.map((v) => { const [n, t] = v.split(/:\s*/, 2); return `<li><b>${esc(n)}</b><span>${esc(t ?? '')}</span></li>`; }).join('')}</ol>` : '';
+  const compra = `<div class="compra-fila"><span class="precio">${precio(k.precio)}</span><button class="boton${joya ? '' : ' linea'}" type="button" data-kit="${i}" ${aj.tiendaAbierta ? '' : 'disabled'}>${aj.tiendaAbierta ? 'Comprar' : 'Tienda cerrada'}</button></div>`;
+  const lista = `<ul>${k.contenido.map((v) => `<li>${esc(v)}</li>`).join('')}</ul>`, cabeza = `<h3>${esc(k.nombre)}</h3><p class="lema">${esc(k.lema)}</p>`;
+  return `<article class="kit sube${joya ? ' joya' : unico ? ' grande' : ''}" style="--color:${color(k.color)}">${joya ? `<figure><img src="${esc(k.imagen)}" alt="Personaje con la armadura exclusiva de este kit, de frente y de espaldas" width="1000" height="560" loading="lazy">${poderes}</figure><div class="ficha">${cabeza}${unico}${lista}${compra}</div>` : cabeza + unico + lista + compra}</article>`;
+}).join('');
 const niveles = (copia) => datos.niveles.map((n) => `<div class="nivel${copia ? ' copia' : ''}" ${copia ? 'aria-hidden="true"' : ''} style="--color:${color(n.color)}"><b>${esc(n.nombre)}</b><small>Nivel ${Number(n.nivel)}</small></div>`).join('');
 $('#cinta').innerHTML = niveles(false) + niveles(true);
 $('#listaNormas').innerHTML = datos.normas.map((n) => `<details><summary>${esc(n.titulo)}</summary><p>${esc(n.texto)}</p></details>`).join('');

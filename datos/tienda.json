@@ -473,9 +473,13 @@
    "color": "#a66bff",
    "lema": "Lo que otros temen, tú lo persigues.",
    "contenido": [
-    "Espada, casco y botas de netherita",
+    "Casco, botas y espada de netherita",
     "Cuarta Noche II y Vecino de Más II",
-    "Abrigo para Dos II"
+    "16 manzanas doradas y 1 tótem"
+   ],
+   "exclusivo": [
+    "Arco de la Luna Rota: marca a la presa y le haces un 20 % más de daño",
+    "Cuerno de la Cuarta Noche: velocidad, fuerza y monstruos a la vista"
    ],
    "visible": true
   },
@@ -486,9 +490,13 @@
    "color": "#f0a830",
    "lema": "Para levantar y excavar a lo grande.",
    "contenido": [
-    "Netherita completa",
-    "Tres Golpes II y Mano de Fermina",
-    "2 cajas de shulker y 32 diamantes"
+    "Netherita completa con Reparación",
+    "Dos picos, hacha y pala de netherita",
+    "2 cajas de shulker, 32 diamantes y 2 tótems"
+   ],
+   "exclusivo": [
+    "Pico Mayor de Fermina: abre túneles de 3 × 3 de un golpe",
+    "Fragua de Bolsillo: funde tu mineral y repara tu equipo"
    ],
    "visible": true
   },
@@ -499,9 +507,14 @@
    "color": "#5fe6ec",
    "lema": "Para llegar donde no llega nadie.",
    "contenido": [
-    "Netherita completa y élitros",
-    "Cuarta Noche III",
-    "Armadura mágica de nivel II y 3 tótems"
+    "Netherita completa con magia de nivel II",
+    "Pico con Tres Golpes II y Mano de Fermina",
+    "2 manzanas encantadas y 3 tótems"
+   ],
+   "exclusivo": [
+    "Puerta Siete: espada que te hace cruzar 8 bloques en un parpadeo",
+    "Alas de Ausente: élitros con impulso, sin cohetes",
+    "Velo de Nadie: 10 segundos invisible y sin monstruos detrás"
    ],
    "visible": true
   },
@@ -512,10 +525,22 @@
    "color": "#ff5c6c",
    "lema": "El kit más completo del servidor.",
    "contenido": [
-    "Netherita completa, Protección V",
-    "Espada, maza, pico, hacha y élitros",
-    "Toda la magia de Velaria al máximo",
-    "5 tótems"
+    "Pico y hacha de netherita con la magia al máximo",
+    "8 lingotes de netherita",
+    "4 manzanas encantadas y 5 tótems"
+   ],
+   "exclusivo": [
+    "Armadura de Brasa Eterna: irrompible, con aspecto propio y 4 corazones más",
+    "Alas de Brasa: élitros que protegen como un peto de netherita",
+    "Última Llama: espada que lanza una llamarada",
+    "Campana de Velaria: maza que frena a todos los monstruos de alrededor"
+   ],
+   "imagen": "assets/brasa-eterna.webp",
+   "poderes": [
+    "1 pieza: 1 corazón de más por cada una",
+    "2 piezas: el fuego y la lava no te queman",
+    "3 piezas: quien te golpea, arde",
+    "4 piezas: en vez de morir, renaces entre llamas, cada 30 minutos"
    ],
    "visible": true
   }
