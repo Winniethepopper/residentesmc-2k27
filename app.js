@@ -1,5 +1,6 @@
 // Todo lo que se ve sale de datos/tienda.json, que se cambia desde el panel.
 import { abreVestidor } from './vestidor.js?v=4';
+import { apertura } from './apertura.js?v=3';
 
 const $ = (s, d = document) => d.querySelector(s), $$ = (s, d = document) => [...d.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -129,14 +130,12 @@ const barra = $('#barra'), portal = $('#portal'), cruce = $('#mundos');
 const avance = (e) => { const b = e.getBoundingClientRect(); return limite(-b.top / (b.height - innerHeight)); };
 const enlaces = $$('.nav a').filter((a) => !$(a.hash).hidden), destinos = enlaces.map((a) => $(a.hash));
 $$('.nav a').forEach((a) => { a.hidden = $(a.hash).hidden; });
+const bajado = () => limite(avance(portal) / .9), mueve = apertura({ portal, lee: bajado, quieto });
 let enCola = false;
 function fotograma() {
   enCola = false;
   barra.classList.toggle('firme', scrollY > 30);
-  const p = limite(avance(portal) / .78), o = p * p * (3 - 2 * p);
-  portal.style.setProperty('--o', o.toFixed(4)); portal.style.setProperty('--g', (p > 0 ? Math.sin(Math.min(1, p * 1.6) * Math.PI) : 0).toFixed(3));
-  portal.classList.toggle('abriendo', p > 0); portal.classList.toggle('abierto', p >= .999);
-  $('.portada').inert = p > .25;
+  mueve(); $('.portada').inert = bajado() > .12;
   cruce.style.setProperty('--c', limite((avance(cruce) - .2) / .55).toFixed(4));
   let actual = -1; destinos.forEach((d, i) => { if (d.getBoundingClientRect().top < innerHeight * .4) actual = i; });
   if (innerHeight + scrollY > document.documentElement.scrollHeight - 5) actual = enlaces.length - 1;

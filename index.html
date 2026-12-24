@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Grenze+Gotisch:wght@500;700&display=swap">
-<link rel="stylesheet" href="estilos.css?v=4">
+<link rel="stylesheet" href="estilos.css?v=5">
 </head>
 <body>
 <a class="saltar" href="#rangos">Saltar a los rangos</a>
@@ -34,13 +34,14 @@
 <main id="inicio">
   <section class="portal" id="portal" aria-label="Portada">
     <div class="portal-fijo">
+      <div class="fondo"></div>
+      <div class="emblema" aria-hidden="true"></div>
       <div class="ciudad">
         <img src="assets/plaza.webp" alt="La Plaza de las Tres Velas al atardecer, con la catedral detrás" width="1920" height="1080">
         <div class="ciudad-texto ancho"><h2 data-t="ciudadTitulo"></h2><p data-t="ciudadTexto"></p></div>
       </div>
-      <div class="puerta izquierda" aria-hidden="true"><div class="hoja"><div class="fondo"></div><div class="emblema"></div></div></div>
-      <div class="puerta derecha" aria-hidden="true"><div class="hoja"><div class="fondo"></div><div class="emblema"></div></div></div>
-      <div class="grieta" aria-hidden="true"></div>
+      <canvas id="aro" aria-hidden="true"></canvas>
+      <canvas id="chispas" aria-hidden="true"></canvas>
       <canvas id="ascuas" aria-hidden="true"></canvas>
       <div class="portada ancho">
         <h1><span class="solo-lector">ResidentesMC 2K27. </span><span data-t="lema"></span></h1>
@@ -114,6 +115,6 @@
 </dialog>
 <div class="toast" id="toast" role="status"></div>
 <noscript><p style="padding:2rem;text-align:center">Esta página necesita JavaScript para mostrar los rangos y los precios.</p></noscript>
-<script src="app.js?v=4" type="module"></script>
+<script src="app.js?v=5" type="module"></script>
 </body>
 </html>
