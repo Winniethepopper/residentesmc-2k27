@@ -1,5 +1,5 @@
 // Todo lo que se ve sale de datos/tienda.json, que se cambia desde el panel.
-import { abreVestidor } from './vestidor.js?v=3';
+import { abreVestidor } from './vestidor.js?v=4';
 
 const $ = (s, d = document) => d.querySelector(s), $$ = (s, d = document) => [...d.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -44,6 +44,10 @@ $('#velas').innerHTML = rangos.map((r, i) => {
     <div class="compra-fila"><span class="precio">${precio(r.precio)}</span><button class="boton" type="button" data-compra="${i}" ${aj.tiendaAbierta ? '' : 'disabled'}>${aj.tiendaAbierta ? 'Comprar' : 'Tienda cerrada'}</button></div></div>
   </article>`;
 }).join('');
+const kits = (datos.kits ?? []).filter((k) => k.visible !== false);
+$('#kits').hidden = !kits.length;
+$('#estante').innerHTML = kits.map((k, i) => `<article class="kit sube" style="--color:${color(k.color)}"><h3>${esc(k.nombre)}</h3><p class="lema">${esc(k.lema)}</p><ul>${k.contenido.map((v) => `<li>${esc(v)}</li>`).join('')}</ul>
+  <div class="compra-fila"><span class="precio">${precio(k.precio)}</span><button class="boton linea" type="button" data-kit="${i}" ${aj.tiendaAbierta ? '' : 'disabled'}>${aj.tiendaAbierta ? 'Comprar' : 'Tienda cerrada'}</button></div></article>`).join('');
 const niveles = (copia) => datos.niveles.map((n) => `<div class="nivel${copia ? ' copia' : ''}" ${copia ? 'aria-hidden="true"' : ''} style="--color:${color(n.color)}"><b>${esc(n.nombre)}</b><small>Nivel ${Number(n.nivel)}</small></div>`).join('');
 $('#cinta').innerHTML = niveles(false) + niveles(true);
 $('#listaNormas').innerHTML = datos.normas.map((n) => `<details><summary>${esc(n.titulo)}</summary><p>${esc(n.texto)}</p></details>`).join('');
@@ -81,14 +85,14 @@ const dlg = $('#compra'), cuerpo = $('#compraCuerpo');
 const NICK = /^[A-Za-z0-9_]{3,16}$/;
 dlg.addEventListener('close', () => document.body.classList.remove('quieto'));
 dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-document.addEventListener('click', (e) => { const b = e.target.closest('[data-compra]'); if (b) abrir(rangos[b.dataset.compra]); });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-compra]'); if (b) abrir(rangos[b.dataset.compra]); const k = e.target.closest('[data-kit]'); if (k) abrir({ ...kits[k.dataset.kit], nombre: 'Kit ' + kits[k.dataset.kit].nombre }); });
 function abrir(r) {
   dlg.style.setProperty('--color', color(r.color));
   cuerpo.innerHTML = `<h2 id="compraTitulo">${esc(r.nombre)}</h2><p class="precio">${precio(r.precio)}</p>
     <form id="pedido"><div class="campo"><label for="pedidoNick">Tu nick de Minecraft</label><input id="pedidoNick" maxlength="16" autocomplete="off" spellcheck="false" value="${esc(nick.value.trim())}"></div>
-    <div class="tab"></div><p class="error" role="alert"></p><button class="boton">Hacer el pedido</button></form><p class="pequeno">${esc(textos.tiendaLimite)}</p>`;
+    ${r.prefijo ? '<div class="tab"></div>' : ''}<p class="error" role="alert"></p><button class="boton">Hacer el pedido</button></form><p class="pequeno">${esc(textos.tiendaLimite)}</p>`;
   const campo = $('#pedidoNick'), tab = $('.tab', cuerpo), error = $('.error', cuerpo);
-  const pinta = () => { tab.innerHTML = enTab(r, campo.value.trim()); }; campo.oninput = pinta; pinta();
+  const pinta = () => { if (tab) tab.innerHTML = enTab(r, campo.value.trim()); }; campo.oninput = pinta; pinta();
   $('#pedido').onsubmit = async (e) => {
     e.preventDefault(); const n = campo.value.trim(), boton = $('button', e.target);
     if (!NICK.test(n)) { error.textContent = 'Escribe tu nick exacto: de 3 a 16 letras, números o guion bajo.'; campo.focus(); return; }
@@ -108,7 +112,7 @@ function hecho(r, n, codigo) {
   const pago = enlace(r.enlacePago);
   cuerpo.innerHTML = `<h2 id="compraTitulo">${codigo ? 'Pedido apuntado' : 'Un paso más'}</h2><p>${esc(r.nombre)} para <b>${esc(n)}</b>, ${precio(r.precio)}.</p>
     <button class="codigo" type="button">${codigo ? esc(codigo) : 'Copiar mi pedido'}</button>
-    <p>${pago ? 'Paga en la página segura y guarda este código: con él comprobamos el pago y activamos tu rango.' : esc(codigo ? textos.pasosPago : textos.pasosPago.replace('este código', 'tu pedido copiado'))}</p>
+    <p>${pago ? 'Paga en la página segura y guarda este código: con él comprobamos el pago y te lo entregamos.' : esc(codigo ? textos.pasosPago : textos.pasosPago.replace('este código', 'tu pedido copiado'))}</p>
     ${codigo ? '<p class="pequeno" id="sigue">Pendiente de pago</p>' : ''}
     <div class="botones">${pago ? `<a class="boton" target="_blank" rel="noopener" href="${esc(pago)}">Ir a pagar</a>` : ''}${discord ? `<a class="boton linea" target="_blank" rel="noopener" href="${esc(discord)}">Abrir Discord</a>` : ''}</div>`;
   $('.codigo', cuerpo).onclick = () => copiar(mensaje, 'Pedido copiado');

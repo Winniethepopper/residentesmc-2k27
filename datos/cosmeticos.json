@@ -715,5 +715,465 @@
   "nombre": "Otra oportunidad",
   "valor": "HEART",
   "coronas": 150
+ },
+ {
+  "id": "color_jade",
+  "hueco": "COLOR",
+  "nombre": "Jade",
+  "valor": "#00a86b",
+  "coronas": 80
+ },
+ {
+  "id": "color_perla",
+  "hueco": "COLOR",
+  "nombre": "Perla",
+  "valor": "#f4eefc",
+  "coronas": 100
+ },
+ {
+  "id": "titulo_domador",
+  "hueco": "TITULO",
+  "nombre": "Domador",
+  "valor": "Domador",
+  "coronas": 150
+ },
+ {
+  "id": "prefijo_rombo",
+  "hueco": "PREFIJO",
+  "nombre": "Rombo",
+  "valor": "◈",
+  "coronas": 60
+ },
+ {
+  "id": "prefijo_taza",
+  "hueco": "PREFIJO",
+  "nombre": "Café",
+  "valor": "☕",
+  "coronas": 80
+ },
+ {
+  "id": "sufijo_flecha",
+  "hueco": "SUFIJO",
+  "nombre": "Flecha",
+  "valor": "➹",
+  "coronas": 60
+ },
+ {
+  "id": "estela_bruja",
+  "hueco": "PARTICULAS",
+  "nombre": "Marca de musgo",
+  "valor": "COMPOSTER",
+  "coronas": 200
+ },
+ {
+  "id": "estela_warped",
+  "hueco": "PARTICULAS",
+  "nombre": "Esporas del abismo",
+  "valor": "WARPED_SPORE",
+  "coronas": 200
+ },
+ {
+  "id": "estela_nautilo",
+  "hueco": "PARTICULAS",
+  "nombre": "Conchas de nautilo",
+  "valor": "NAUTILUS",
+  "coronas": 250
+ },
+ {
+  "id": "entrada_tinta",
+  "hueco": "ENTRADA",
+  "nombre": "Tinta luminosa",
+  "valor": "GLOW_SQUID_INK",
+  "coronas": 180
+ },
+ {
+  "id": "entrada_critico",
+  "hueco": "ENTRADA",
+  "nombre": "Golpe de efecto",
+  "valor": "CRIT",
+  "coronas": 150
+ },
+ {
+  "id": "muerte_enfado",
+  "hueco": "MUERTE",
+  "nombre": "Con mucho enfado",
+  "valor": "ANGRY_VILLAGER",
+  "coronas": 150
+ },
+ {
+  "id": "regreso_nautilo",
+  "hueco": "RESURRECCION",
+  "nombre": "Rescatado del mar",
+  "valor": "NAUTILUS",
+  "coronas": 220
+ },
+ {
+  "id": "regreso_musgo",
+  "hueco": "RESURRECCION",
+  "nombre": "Brote nuevo",
+  "valor": "COMPOSTER",
+  "coronas": 180
+ },
+ {
+  "id": "titulo_timonel",
+  "hueco": "TITULO",
+  "nombre": "Timonel",
+  "valor": "Timonel",
+  "coronas": 120
+ },
+ {
+  "id": "sufijo_lucero",
+  "hueco": "SUFIJO",
+  "nombre": "Lucero",
+  "valor": "✧",
+  "coronas": 60
+ },
+ {
+  "id": "portavela_color",
+  "hueco": "COLOR",
+  "nombre": "Cera viva",
+  "valor": "#fff1cf",
+  "origen": "Rango Portavela"
+ },
+ {
+  "id": "portavela_titulo",
+  "hueco": "TITULO",
+  "nombre": "Luz de cera",
+  "valor": "Luz de cera",
+  "origen": "Rango Portavela"
+ },
+ {
+  "id": "portavela_prefijo",
+  "hueco": "PREFIJO",
+  "nombre": "Vela",
+  "valor": "✶",
+  "origen": "Rango Portavela"
+ },
+ {
+  "id": "portavela_estela",
+  "hueco": "PARTICULAS",
+  "nombre": "Cera fundida",
+  "valor": "WAX_ON",
+  "origen": "Rango Portavela"
+ },
+ {
+  "id": "portavela_entrada",
+  "hueco": "ENTRADA",
+  "nombre": "Se enciende una vela",
+  "valor": "SMALL_FLAME",
+  "origen": "Rango Portavela"
+ },
+ {
+  "id": "portavela_muerte",
+  "hueco": "MUERTE",
+  "nombre": "Vela apagada",
+  "valor": "WHITE_SMOKE",
+  "origen": "Rango Portavela"
+ },
+ {
+  "id": "mascota_abeja",
+  "hueco": "MASCOTA",
+  "nombre": "Abeja de cera",
+  "valor": "BEE",
+  "origen": "Rango Portavela",
+  "efecto": "Más suerte al pescar y en los cofres"
+ },
+ {
+  "id": "mascota_gato",
+  "hueco": "MASCOTA",
+  "nombre": "Gato de la plaza",
+  "valor": "CAT",
+  "origen": "Rango Portavela",
+  "efecto": "Saltas más alto"
+ },
+ {
+  "id": "farolero_color",
+  "hueco": "COLOR",
+  "nombre": "Luz de farol",
+  "valor": "#ffd27a",
+  "origen": "Rango Farolero"
+ },
+ {
+  "id": "farolero_titulo",
+  "hueco": "TITULO",
+  "nombre": "Guía de la noche",
+  "valor": "Guía de la noche",
+  "origen": "Rango Farolero"
+ },
+ {
+  "id": "farolero_prefijo",
+  "hueco": "PREFIJO",
+  "nombre": "Farol",
+  "valor": "✹",
+  "origen": "Rango Farolero"
+ },
+ {
+  "id": "farolero_estela",
+  "hueco": "PARTICULAS",
+  "nombre": "Chispas de farol",
+  "valor": "SMALL_FLAME",
+  "origen": "Rango Farolero"
+ },
+ {
+  "id": "farolero_entrada",
+  "hueco": "ENTRADA",
+  "nombre": "Se encienden las calles",
+  "valor": "WAX_OFF",
+  "origen": "Rango Farolero"
+ },
+ {
+  "id": "farolero_regreso",
+  "hueco": "RESURRECCION",
+  "nombre": "Farol encendido",
+  "valor": "WAX_ON",
+  "origen": "Rango Farolero"
+ },
+ {
+  "id": "mascota_farolillo",
+  "hueco": "MASCOTA",
+  "nombre": "Farolillo",
+  "valor": "ALLAY",
+  "origen": "Rango Farolero",
+  "efecto": "Ves en la oscuridad"
+ },
+ {
+  "id": "mascota_zorro",
+  "hueco": "MASCOTA",
+  "nombre": "Zorro de la ronda",
+  "valor": "FOX",
+  "origen": "Rango Farolero",
+  "efecto": "Corres más"
+ },
+ {
+  "id": "guardian_color",
+  "hueco": "COLOR",
+  "nombre": "Ámbar del Cirio",
+  "valor": "#ff9d3c",
+  "origen": "Rango Guardián"
+ },
+ {
+  "id": "guardian_titulo",
+  "hueco": "TITULO",
+  "nombre": "Vela eterna",
+  "valor": "Vela eterna",
+  "origen": "Rango Guardián"
+ },
+ {
+  "id": "guardian_prefijo",
+  "hueco": "PREFIJO",
+  "nombre": "Cruz del Cirio",
+  "valor": "✠",
+  "origen": "Rango Guardián"
+ },
+ {
+  "id": "guardian_estela",
+  "hueco": "PARTICULAS",
+  "nombre": "Filo encantado",
+  "valor": "ENCHANTED_HIT",
+  "origen": "Rango Guardián"
+ },
+ {
+  "id": "guardian_entrada",
+  "hueco": "ENTRADA",
+  "nombre": "Sello del Cirio",
+  "valor": "TRIAL_SPAWNER_DETECTION",
+  "origen": "Rango Guardián"
+ },
+ {
+  "id": "guardian_muerte",
+  "hueco": "MUERTE",
+  "nombre": "Polvo y silencio",
+  "valor": "DUST_PLUME",
+  "origen": "Rango Guardián"
+ },
+ {
+  "id": "mascota_lobo",
+  "hueco": "MASCOTA",
+  "nombre": "Lobo del Cirio",
+  "valor": "WOLF",
+  "origen": "Rango Guardián",
+  "efecto": "Picas más rápido"
+ },
+ {
+  "id": "mascota_loro",
+  "hueco": "MASCOTA",
+  "nombre": "Loro de Salitre",
+  "valor": "PARROT",
+  "origen": "Rango Guardián",
+  "efecto": "Respiras bajo el agua"
+ },
+ {
+  "id": "linaje_color",
+  "hueco": "COLOR",
+  "nombre": "Brasa noble",
+  "valor": "#ff6f2c",
+  "origen": "Rango Linaje"
+ },
+ {
+  "id": "linaje_titulo",
+  "hueco": "TITULO",
+  "nombre": "Sangre antigua",
+  "valor": "Sangre antigua",
+  "origen": "Rango Linaje"
+ },
+ {
+  "id": "linaje_prefijo",
+  "hueco": "PREFIJO",
+  "nombre": "Blasón",
+  "valor": "❖",
+  "origen": "Rango Linaje"
+ },
+ {
+  "id": "linaje_estela",
+  "hueco": "PARTICULAS",
+  "nombre": "Polvo de linaje",
+  "valor": "WITCH",
+  "origen": "Rango Linaje"
+ },
+ {
+  "id": "linaje_entrada",
+  "hueco": "ENTRADA",
+  "nombre": "Hojas del jardín",
+  "valor": "PALE_OAK_LEAVES",
+  "origen": "Rango Linaje"
+ },
+ {
+  "id": "linaje_regreso",
+  "hueco": "RESURRECCION",
+  "nombre": "El apellido vuelve",
+  "valor": "WAX_OFF",
+  "origen": "Rango Linaje"
+ },
+ {
+  "id": "mascota_panda",
+  "hueco": "MASCOTA",
+  "nombre": "Panda del Barrio Alto",
+  "valor": "PANDA",
+  "origen": "Rango Linaje",
+  "efecto": "Los aldeanos te hacen descuento"
+ },
+ {
+  "id": "mascota_centinela",
+  "hueco": "MASCOTA",
+  "nombre": "Pequeño centinela",
+  "valor": "IRON_GOLEM",
+  "origen": "Rango Linaje",
+  "efecto": "Picas mucho más rápido"
+ },
+ {
+  "id": "custodio_color",
+  "hueco": "COLOR",
+  "nombre": "Rojo de vigilia",
+  "valor": "#ff4d3a",
+  "origen": "Rango Custodio"
+ },
+ {
+  "id": "custodio_titulo",
+  "hueco": "TITULO",
+  "nombre": "Voz de las Tres Velas",
+  "valor": "Voz de las Tres Velas",
+  "origen": "Rango Custodio"
+ },
+ {
+  "id": "custodio_prefijo",
+  "hueco": "PREFIJO",
+  "nombre": "Tres Velas",
+  "valor": "✪",
+  "origen": "Rango Custodio"
+ },
+ {
+  "id": "custodio_estela",
+  "hueco": "PARTICULAS",
+  "nombre": "Presagio",
+  "valor": "TRIAL_OMEN",
+  "origen": "Rango Custodio"
+ },
+ {
+  "id": "custodio_entrada",
+  "hueco": "ENTRADA",
+  "nombre": "Juicio de las Velas",
+  "valor": "TRIAL_SPAWNER_DETECTION_OMINOUS",
+  "origen": "Rango Custodio"
+ },
+ {
+  "id": "custodio_muerte",
+  "hueco": "MUERTE",
+  "nombre": "Mal augurio",
+  "valor": "RAID_OMEN",
+  "origen": "Rango Custodio"
+ },
+ {
+  "id": "mascota_brasa",
+  "hueco": "MASCOTA",
+  "nombre": "Brasa",
+  "valor": "BLAZE",
+  "origen": "Rango Custodio",
+  "efecto": "El fuego y la lava no te queman"
+ },
+ {
+  "id": "mascota_ausente",
+  "hueco": "MASCOTA",
+  "nombre": "Pequeño Ausente",
+  "valor": "WITHER_SKELETON",
+  "origen": "Rango Custodio",
+  "efecto": "Ves en la oscuridad y corres más"
+ },
+ {
+  "id": "heredero_color",
+  "hueco": "COLOR",
+  "nombre": "Última brasa",
+  "valor": "#ff2d55",
+  "origen": "Rango Heredero"
+ },
+ {
+  "id": "heredero_titulo",
+  "hueco": "TITULO",
+  "nombre": "La Última Llama",
+  "valor": "La Última Llama",
+  "origen": "Rango Heredero"
+ },
+ {
+  "id": "heredero_prefijo",
+  "hueco": "PREFIJO",
+  "nombre": "Rey de la noche",
+  "valor": "♚",
+  "origen": "Rango Heredero"
+ },
+ {
+  "id": "heredero_estela",
+  "hueco": "PARTICULAS",
+  "nombre": "Herencia oscura",
+  "valor": "OMINOUS_SPAWNING",
+  "origen": "Rango Heredero"
+ },
+ {
+  "id": "heredero_entrada",
+  "hueco": "ENTRADA",
+  "nombre": "La llama reclama",
+  "valor": "ENCHANTED_HIT",
+  "origen": "Rango Heredero"
+ },
+ {
+  "id": "heredero_regreso",
+  "hueco": "RESURRECCION",
+  "nombre": "La llama no muere",
+  "valor": "SMALL_FLAME",
+  "origen": "Rango Heredero"
+ },
+ {
+  "id": "mascota_ghast",
+  "hueco": "MASCOTA",
+  "nombre": "Ghast de la Última Llama",
+  "valor": "HAPPY_GHAST",
+  "origen": "Rango Heredero",
+  "efecto": "Fuego, visión nocturna y picas más rápido"
+ },
+ {
+  "id": "mascota_sombra",
+  "hueco": "MASCOTA",
+  "nombre": "Sombra de la Catedral",
+  "valor": "VEX",
+  "origen": "Rango Heredero",
+  "efecto": "Corres y saltas mucho más, y ves de noche"
  }
 ]

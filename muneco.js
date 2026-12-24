@@ -61,8 +61,28 @@ const QUE = { // dibujo, tonos, subida, vaivén, tamaño
   COPPER_FIRE_FLAME: ['llama', '#2f9e6b #6fe3a1 #eafff0', 26, 4, 3], ELECTRIC_SPARK: ['rayo', '#7fd4ff #f4fdff', 10, 34, 2.8], FIREFLY: ['punto', '#b7e04a #fbffb0', 12, 26, 3.2], PORTAL: ['punto', '#5b1fa8 #b56bff', -22, 18, 3],
   DOLPHIN: ['gota', '#3f8fd6 #9ed8ff #ffffff', 8, 22, 2.8], DRIPPING_HONEY: ['gota', '#d98a12 #ffc24a #fff0b8', -30, 2, 2.8], CRIMSON_SPORE: ['punto', '#8f2230 #e0525e', -8, 24, 2.6], GLOW: ['chispa', '#2fb9a5 #8ffbe6 #ffffff', 14, 14, 3.2],
   SQUID_INK: ['humo', '#0d0c12 #2b2838', 16, 26, 3.8], WHITE_ASH: ['punto', '#a9a5a2 #e8e5e2', -14, 20, 2.4], BUBBLE_POP: ['burbuja', '#8fd0ff #8fd0ff #ffffff', 24, 16, 3], LAVA: ['punto', '#d9400f #ffb03a', 30, 34, 3.6],
+  WAX_ON: ['chispa', '#f0a030 #ffd27a #fff6d8', 12, 16, 3], WAX_OFF: ['chispa', '#cfd8e6 #ffffff #ffffff', 12, 16, 3], SMALL_FLAME: ['llama', '#ff8a2c #ffd05a #fff6cf', 20, 5, 2.2], WHITE_SMOKE: ['humo', '#cfcbc8 #f4f2f0', 26, 10, 3.2], ENCHANTED_HIT: ['chispa', '#2fa8c9 #8ff0ff #ffffff', 10, 28, 3],
+  TRIAL_SPAWNER_DETECTION: ['llama', '#ff9a2c #ffd76a #fff6cf', 30, 10, 2.8], TRIAL_SPAWNER_DETECTION_OMINOUS: ['llama', '#1f9fd6 #7fe0ff #eaffff', 30, 10, 2.8], DUST_PLUME: ['humo', '#8d8378 #c9bfb2', 20, 24, 3.4], WITCH: ['signo', '#c24bff', 18, 20, 2.8], PALE_OAK_LEAVES: ['petalo', '#9aa39a #d5dcd2', -18, 24, 2.8],
+  TRIAL_OMEN: ['signo', '#4fd0e8', 20, 16, 3], RAID_OMEN: ['signo', '#e05a6a', 20, 16, 3], OMINOUS_SPAWNING: ['punto', '#2c7fd6 #9fe0ff', 22, 24, 3.2], COMPOSTER: ['chispa', '#4a9a2c #8fe05a #e6ffd0', 14, 12, 3], WARPED_SPORE: ['punto', '#1f8f86 #5fe6d6', -8, 24, 2.6], NAUTILUS: ['burbuja', '#d99a5a #f2c98f #fff0d8', 16, 26, 2.8],
+  GLOW_SQUID_INK: ['humo', '#1f9f92 #7ff5e2', 16, 26, 3.6], CRIT: ['chispa', '#c99a5a #ffe6b0 #ffffff', 10, 34, 3], ANGRY_VILLAGER: ['rayo', '#7a3030 #c96060', 22, 10, 3],
   CLOUD: ['humo', '#dcdcdc #ffffff', 12, 22, 3.6], LARGE_SMOKE: ['humo', '#2a272b #4d484f', 30, 12, 3.8], TOTEM_OF_UNDYING: ['chispa', '#5fd34a #f2e25a #fffbd0', 40, 34, 3.4],
 };
+// Mascotas: la cara de cada una, 8 × 8.
+const CARAS = {
+  BEE: ['.k....k.', '..k..k..', 'yyyyyyyy', 'yyyyyyyy', 'ykwyywky', 'ykwyywky', 'yyyyyyyy', 'kkkkkkkk', { y: '#f0b93a', k: '#3a2418', w: '#bfe9ff' }], CAT: ['o......o', 'oo....oo', 'oooooooo', 'ogkoogko', 'oooooooo', 'oowppwoo', 'ocwwwwco', '.oooooo.', { o: '#d9863b', g: '#8fe06a', k: '#1c1410', w: '#fff3e0', p: '#f29ba0', c: '#b5652a' }],
+  ALLAY: ['..bbbb..', '.bbbbbb.', 'bbbbbbbb', 'bkbbbbkb', 'bkbbbbkb', 'bbbbbbbb', '.bbccbb.', '..cccc..', { b: '#58d6ff', k: '#0c3d5e', c: '#2fa4d8' }], FOX: ['o......o', 'ok....ko', 'oooooooo', 'oooooooo', 'wkooookw', 'wwwoowww', 'wwwkkwww', '.wwwwww.', { o: '#e07a2c', k: '#24160f', w: '#f7efe6' }],
+  WOLF: ['g......g', 'gg....gg', 'gggggggg', 'gwkggkwg', 'gggggggg', 'ggdkkdgg', 'ggddddgg', '.grrrrg.', { g: '#d8d2cc', k: '#231d1b', w: '#ffffff', d: '#b5aaa2', r: '#c93c3c' }], PARROT: ['..rrrr..', '.rrrrrr.', 'rrrrrrrr', 'rwkrrkwr', 'rwwddwwr', 'rrrddrrr', 'rrrddrrr', '.byyyyb.', { r: '#d92b2b', w: '#ffffff', k: '#141014', d: '#4a4048', b: '#2f6fd6', y: '#f2c230' }],
+  PANDA: ['kk....kk', 'kwwwwwwk', 'wwwwwwww', 'wkkwwkkw', 'wkwwwwkw', 'wwwkkwww', 'wwwwwwww', '.wwwwww.', { k: '#26222a', w: '#f2efe9' }], IRON_GOLEM: ['.iiiiii.', '.iiiiii.', '.kkkkkk.', '.rkiikr.', '.iinnii.', '.iinnii.', '.ignnii.', '.gginii.', { i: '#d6cdc2', k: '#5b5148', r: '#c43a2e', n: '#b8a897', g: '#5f9a48' }],
+  BLAZE: ['yyyooyyy', 'yoyyyyoy', 'oyyyyyyo', 'ykkyykky', 'ykryyrky', 'yyyooyyy', 'yoddddoy', 'oyyyyyyo', { y: '#f7c843', o: '#e08a1f', k: '#3b1c08', r: '#ff5a2a', d: '#8a4310' }], WITHER_SKELETON: ['gggggggg', 'gggdgggg', 'gggggggg', 'gkkggkkg', 'gkkggkkg', 'gggkkggg', 'gkgkgkgg', 'gggggggg', { g: '#3f3d44', d: '#54515b', k: '#0d0c10' }],
+  HAPPY_GHAST: ['wwwwwwww', 'wwwwwwww', 'wwwwwwww', 'wkkwwkkw', 'wwwwwwww', 'wpkwwkpw', 'wwwkkwww', 'l.l..l.l', { w: '#f6f1ec', k: '#5a5460', p: '#f2a3a8', l: '#cfc7cc' }], VEX: ['.bbbbbb.', 'bbbbbbbb', 'bbbbbbbb', 'bkrbbrkb', 'bbbbbbbb', 'bbkkkkbb', '.bbbbbb.', '..cbbc..', { b: '#9fb8cf', k: '#2a3a4c', r: '#ff5a6a', c: '#6f8aa6' }],
+};
+const caras = new Map();
+function cara(valor) {
+  if (caras.has(valor)) return caras.get(valor);
+  const f = CARAS[valor] ?? CARAS.ALLAY, c = document.createElement('canvas'); c.width = c.height = 8; const g = c.getContext('2d');
+  f.slice(0, 8).forEach((l, y) => [...l].forEach((p, x) => { if (p !== '.') { g.fillStyle = f[8][p]; g.fillRect(x, y, 1, 1); } }));
+  caras.set(valor, c); return c;
+}
 const sellos = new Map();
 function sello(valor) {
   if (sellos.has(valor)) return sellos.get(valor);
@@ -72,11 +92,11 @@ function sello(valor) {
 }
 
 /** El dibujo de una partícula, para enseñarla en el armario. */
-export const dibujo = (valor) => sello(valor).img.toDataURL();
+export const dibujo = (valor) => (CARAS[valor] ? cara(valor) : sello(valor).img).toDataURL();
 
 export class Muneco {
   constructor(marco, { quieto = false } = {}) {
-    this.quieto = quieto; this.giro = -.42; this.alza = .06; this.motas = []; this.estela = null; this.t0 = performance.now(); this.ultimo = this.t0;
+    this.quieto = quieto; this.giro = -.42; this.alza = .06; this.motas = []; this.estela = null; this.mascota = null; this.t0 = performance.now(); this.ultimo = this.t0;
     this.c3 = Object.assign(document.createElement('canvas'), { className: 'muneco' }); this.c2 = Object.assign(document.createElement('canvas'), { className: 'motas' }); this.c2.setAttribute('aria-hidden', 'true');
     this.c3.setAttribute('role', 'img'); this.c3.setAttribute('aria-label', 'Tu personaje. Arrastra para girarlo.'); marco.append(this.c3, this.c2); this.g2 = this.c2.getContext('2d');
     const gl = this.gl = this.c3.getContext('webgl', { alpha: true, antialias: true }); if (gl) this.prepara();
@@ -132,5 +152,6 @@ export class Muneco {
     this.motas = this.motas.filter((m) => (m.vida += dt) < m.dura);
     for (const m of this.motas) { const q = m.vida / m.dura, lado = 8 * m.s.talla * k * (1 - q * .35), x = w * (.5 + m.x + m.vx * q) + Math.sin(m.f + m.vida * 2.4) * m.s.mece * k, y = h * (1 - m.y) - m.s.sube * m.vida * k * 1.6; g.globalAlpha = Math.min(1, m.vida * 6, (1 - q) * 2.2); g.drawImage(m.s.img, Math.round(x - lado / 2), Math.round(y - lado / 2), lado, lado); }
     g.globalAlpha = 1;
+    if (this.mascota) { const lado = 8 * Math.max(5, Math.round(w / k / 62)) * k, s = this.quieto ? 0 : Math.sin(this.ultimo / 620); g.drawImage(cara(this.mascota), Math.round(w * .79 - lado / 2), Math.round(h * .42 + s * 7 * k), lado, lado); }
   }
 }

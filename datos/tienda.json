@@ -1,387 +1,523 @@
 {
-  "ajustes": {
-    "tiendaAbierta": true,
-    "discord": "https://discord.gg/2aAsuMRNER",
-    "ip": "",
-    "version": "Java 26.3",
-    "api": "https://jelsoft-hamilton-disposition-launches.trycloudflare.com",
-    "moneda": "€"
+ "ajustes": {
+  "tiendaAbierta": true,
+  "discord": "https://discord.gg/2aAsuMRNER",
+  "ip": "",
+  "version": "Java 26.3",
+  "api": "https://jelsoft-hamilton-disposition-launches.trycloudflare.com",
+  "moneda": "€"
+ },
+ "textos": {
+  "lema": "Una ciudad arriba. Otra debajo.",
+  "entrada": "Survival RPG en Velaria: saca tu DNI, busca oficio y gánate un sitio. Si caes, despiertas en el Inframundo.",
+  "ciudadTitulo": "Velaria ya está encendida",
+  "ciudadTexto": "Catedral, puerto, mercado y barrios levantados bloque a bloque. Dentro de las murallas hay paz; fuera, no.",
+  "vivosTitulo": "Mundo de los Vivos",
+  "vivosTexto": "Trabaja en seis oficios, sube de rango, protege tu terreno y sigue una historia por episodios que se cuenta en la calle.",
+  "inframundoTitulo": "El Inframundo",
+  "inframundoTexto": "Quien pierde la vida cruza. Abajo se paga con almas, hay otra plaza y un altar. Volver es posible, pero hay que ganárselo.",
+  "tiendaTitulo": "Mantén viva la llama",
+  "tiendaTexto": "Seis rangos con kit semanal, paga diaria, mascotas con poderes, emojis y cosméticos que no tiene nadie más.",
+  "tiendaLimite": "Los rangos y los kits dan ventajas dentro del juego. No dan vidas ni almas. Si eres menor, pide permiso a tus padres antes de comprar.",
+  "nivelesTitulo": "Los que no se compran",
+  "nivelesTexto": "Veinte rangos que se ganan jugando, del nivel 0 al 120. Cada uno estrena su propio kit.",
+  "normasTitulo": "Normas de la ciudad",
+  "discordTitulo": "La plaza también está en Discord",
+  "discordTexto": "Anuncios, ayuda, sugerencias y vecinos con los que salir de expedición.",
+  "pasosPago": "Abre un ticket de «Tienda» en nuestro Discord e indica este código. Un responsable te dirá cómo pagar. No envíes datos bancarios ni contraseñas por el chat.",
+  "vidaTitulo": "Una vida entera por delante",
+  "vidaTexto": "No hay una sola forma de jugar. Hay quien trabaja y ahorra, quien persigue la historia y quien solo quiere un terreno junto al mar.",
+  "lugaresTitulo": "Pasea por Velaria",
+  "lugaresTexto": "Todo lo que ves son capturas del propio servidor.",
+  "vestidorTitulo": "Tu vestidor",
+  "vestidorTexto": "Entra con tu cuenta del servidor, mira tu skin y ponte tus cosméticos. El cambio llega al juego al momento.",
+  "pasosTitulo": "Cómo entrar",
+  "pasosTexto": "Se tarda lo que cuesta sacarse el DNI.",
+  "kitsTitulo": "Kits de una vez",
+  "kitsTexto": "Se compran sueltos, sin rango y sin azar: lo que lees es lo que llega. Con encantamientos del juego y la magia propia de Velaria."
+ },
+ "cifras": [
+  {
+   "valor": 378,
+   "texto": "vecinos con su rutina"
   },
-  "textos": {
-    "lema": "Una ciudad arriba. Otra debajo.",
-    "entrada": "Survival RPG en Velaria: saca tu DNI, busca oficio y gánate un sitio. Si caes, despiertas en el Inframundo.",
-    "ciudadTitulo": "Velaria ya está encendida",
-    "ciudadTexto": "Catedral, puerto, mercado y barrios levantados bloque a bloque. Dentro de las murallas hay paz; fuera, no.",
-    "vivosTitulo": "Mundo de los Vivos",
-    "vivosTexto": "Trabaja en seis oficios, sube de rango, protege tu terreno y sigue una historia por episodios que se cuenta en la calle.",
-    "inframundoTitulo": "El Inframundo",
-    "inframundoTexto": "Quien pierde la vida cruza. Abajo se paga con almas, hay otra plaza y un altar. Volver es posible, pero hay que ganárselo.",
-    "tiendaTitulo": "Mantén viva la llama",
-    "tiendaTexto": "Seis rangos de apoyo, de la cera a la brasa. Lo que aportas se usa para mantener y mejorar el servidor.",
-    "tiendaLimite": "Los rangos son solo estética y reconocimiento. No dan vidas, almas, dinero, objetos ni ventaja sobre nadie.",
-    "nivelesTitulo": "Los que no se compran",
-    "nivelesTexto": "Veinte rangos que se ganan jugando, del nivel 0 al 120. Cada uno estrena su propio kit.",
-    "normasTitulo": "Normas de la ciudad",
-    "discordTitulo": "La plaza también está en Discord",
-    "discordTexto": "Anuncios, ayuda, sugerencias y vecinos con los que salir de expedición.",
-    "pasosPago": "Abre un ticket de «Tienda» en nuestro Discord e indica este código. Un responsable te dirá cómo pagar. No envíes datos bancarios ni contraseñas por el chat.",
-    "vidaTitulo": "Una vida entera por delante",
-    "vidaTexto": "No hay una sola forma de jugar. Hay quien trabaja y ahorra, quien persigue la historia y quien solo quiere un terreno junto al mar.",
-    "lugaresTitulo": "Pasea por Velaria",
-    "lugaresTexto": "Todo lo que ves son capturas del propio servidor.",
-    "vestidorTitulo": "Tu vestidor",
-    "vestidorTexto": "Entra con tu cuenta del servidor, mira tu skin y ponte tus cosméticos. El cambio llega al juego al momento.",
-    "pasosTitulo": "Cómo entrar",
-    "pasosTexto": "Se tarda lo que cuesta sacarse el DNI."
+  {
+   "valor": 153,
+   "texto": "misiones de historia"
   },
-  "cifras": [
-    {
-      "valor": 378,
-      "texto": "vecinos con su rutina"
-    },
-    {
-      "valor": 153,
-      "texto": "misiones de historia"
-    },
-    {
-      "valor": 20,
-      "texto": "rangos que se ganan jugando"
-    },
-    {
-      "valor": 102,
-      "texto": "cosméticos que coleccionar"
-    }
-  ],
-  "rangos": [
-    {
-      "id": "portavela",
-      "nombre": "Portavela",
-      "prefijo": "Portavela",
-      "precio": 10,
-      "color": "#e9dcc0",
-      "peso": 110,
-      "lema": "Quien enciende su primera vela y camina con ella por la ciudad.",
-      "ventajas": [
-        "Insignia Portavela en el chat y en la lista de jugadores",
-        "Tu nombre en color cera",
-        "Rol propio en Discord",
-        "Acceso a la Sala de las Velas"
-      ],
-      "enlacePago": "",
-      "visible": true
-    },
-    {
-      "id": "farolero",
-      "nombre": "Farolero",
-      "prefijo": "Farolero",
-      "precio": 20,
-      "color": "#f3cf8a",
-      "peso": 125,
-      "lema": "Quien ilumina las calles para que otros no se pierdan.",
-      "ventajas": [
-        "Insignia Farolero y nombre ámbar claro",
-        "Por encima de Portavela en la lista de jugadores",
-        "Rol propio en Discord",
-        "Acceso a la Sala de las Velas"
-      ],
-      "enlacePago": "",
-      "visible": true
-    },
-    {
-      "id": "guardian",
-      "nombre": "Guardián del Cirio",
-      "prefijo": "Guardián",
-      "precio": 40,
-      "color": "#f2ab5c",
-      "peso": 145,
-      "lema": "Quien vela la llama desde los Montes del Cirio.",
-      "ventajas": [
-        "Insignia Guardián y nombre ámbar",
-        "Rol propio en Discord y Sala de las Velas",
-        "Mención en los agradecimientos"
-      ],
-      "enlacePago": "",
-      "visible": true
-    },
-    {
-      "id": "linaje",
-      "nombre": "Linaje del Barrio Alto",
-      "prefijo": "Linaje",
-      "precio": 60,
-      "color": "#e8833f",
-      "peso": 165,
-      "lema": "Quien entra en las familias con apellido y escudo.",
-      "ventajas": [
-        "Insignia Linaje y nombre naranja brasa",
-        "Todo lo de Guardián en Discord",
-        "Adelantos visuales del proyecto"
-      ],
-      "enlacePago": "",
-      "visible": true
-    },
-    {
-      "id": "custodio",
-      "nombre": "Custodio de las Tres Velas",
-      "prefijo": "Custodio",
-      "precio": 80,
-      "color": "#dc5f3c",
-      "peso": 185,
-      "lema": "Quien responde de las Tres Velas de la plaza, símbolo de la ciudad.",
-      "ventajas": [
-        "Insignia Custodio y nombre rojo brasa",
-        "Todo lo de Linaje en Discord",
-        "Voto consultivo en decisiones estéticas"
-      ],
-      "enlacePago": "",
-      "visible": true
-    },
-    {
-      "id": "heredero",
-      "nombre": "Heredero de la Última Llama",
-      "prefijo": "Heredero",
-      "precio": 100,
-      "color": "#c93c3c",
-      "peso": 205,
-      "lema": "Quien recibe la llama de la Catedral. No hay rango por encima.",
-      "ventajas": [
-        "Insignia Heredero y nombre rojo llama",
-        "El primero entre los rangos de apoyo",
-        "Todo lo de Custodio en Discord",
-        "Lugar propio en el salón de la fama"
-      ],
-      "enlacePago": "",
-      "visible": true
-    }
-  ],
-  "niveles": [
-    {
-      "nombre": "Novato",
-      "color": "#8fbf7f",
-      "nivel": 0
-    },
-    {
-      "nombre": "Aprendiz",
-      "color": "#b0b7bf",
-      "nivel": 5
-    },
-    {
-      "nombre": "Explorador",
-      "color": "#6fc2a8",
-      "nivel": 10
-    },
-    {
-      "nombre": "Residente",
-      "color": "#e0b36a",
-      "nivel": 16
-    },
-    {
-      "nombre": "Trabajador",
-      "color": "#d98e4a",
-      "nivel": 22
-    },
-    {
-      "nombre": "Artesano",
-      "color": "#c9a36a",
-      "nivel": 28
-    },
-    {
-      "nombre": "Profesional",
-      "color": "#5fa8e6",
-      "nivel": 34
-    },
-    {
-      "nombre": "Mercader",
-      "color": "#7bc67e",
-      "nivel": 40
-    },
-    {
-      "nombre": "Veterano",
-      "color": "#f2d25c",
-      "nivel": 46
-    },
-    {
-      "nombre": "Centinela",
-      "color": "#8fa3b8",
-      "nivel": 52
-    },
-    {
-      "nombre": "Experto",
-      "color": "#f0a830",
-      "nivel": 58
-    },
-    {
-      "nombre": "Farolero",
-      "color": "#ffb347",
-      "nivel": 64
-    },
-    {
-      "nombre": "Élite",
-      "color": "#58d6e8",
-      "nivel": 70
-    },
-    {
-      "nombre": "Cronista",
-      "color": "#d8c8a8",
-      "nivel": 76
-    },
-    {
-      "nombre": "Distinguido",
-      "color": "#c58bf2",
-      "nivel": 82
-    },
-    {
-      "nombre": "Consejero",
-      "color": "#9fb4ff",
-      "nivel": 88
-    },
-    {
-      "nombre": "Veterano de Élite",
-      "color": "#4f8dff",
-      "nivel": 94
-    },
-    {
-      "nombre": "Campanero",
-      "color": "#ffd76a",
-      "nivel": 101
-    },
-    {
-      "nombre": "Leyenda",
-      "color": "#ff8a5c",
-      "nivel": 109
-    },
-    {
-      "nombre": "Residente Supremo",
-      "color": "#ff5c6c",
-      "nivel": 120
-    }
-  ],
-  "normas": [
-    {
-      "titulo": "Respeto",
-      "texto": "Aquí se viene a pasarlo bien. Insultos, acoso y amenazas, no. Picarse jugando vale; ir a por la persona, no."
-    },
-    {
-      "titulo": "Nada de odio",
-      "texto": "Racismo, homofobia, machismo o burlas por una discapacidad: tolerancia cero."
-    },
-    {
-      "titulo": "Vida privada",
-      "texto": "No se cuentan datos reales de nadie: nombre, dirección, teléfono, fotos."
-    },
-    {
-      "titulo": "Sin trampas",
-      "texto": "Ni rayos X, ni volar, ni autoclic, ni macros. Los mods que solo cambian cómo se ve el juego están permitidos."
-    },
-    {
-      "titulo": "Los fallos se avisan",
-      "texto": "Quien avisa de un fallo no tiene castigo. Quien lo aprovecha, sí, y pierde lo ganado."
-    },
-    {
-      "titulo": "Una persona, una historia",
-      "texto": "No uses otra cuenta para esquivar una espera o una sanción. Compartir casa o conexión no es ninguna falta."
-    },
-    {
-      "titulo": "Lo ajeno no se toca",
-      "texto": "No se destroza ni se vacía la casa de nadie, esté protegida o no."
-    },
-    {
-      "titulo": "Pelear, fuera",
-      "texto": "Fuera de la ciudad hay PvP. Perseguir siempre al mismo, o esperarle donde aparece, no."
-    },
-    {
-      "titulo": "Tratos limpios",
-      "texto": "Usa /trade y /ah. Prometer algo y no darlo es estafar."
-    },
-    {
-      "titulo": "Sin spam",
-      "texto": "No repitas mensajes, no escribas todo en mayúsculas y no anuncies otros servidores."
-    },
-    {
-      "titulo": "Que vaya fluido",
-      "texto": "Nada hecho para dar tirones. Si una granja molesta, el equipo la apaga y te avisa."
-    },
-    {
-      "titulo": "Nombres y DNI",
-      "texto": "Ningún nombre puede ofender ni hacerse pasar por el equipo."
-    },
-    {
-      "titulo": "El equipo",
-      "texto": "Juega con las mismas normas y todo lo que hace queda apuntado. Una sanción siempre se puede reclamar."
-    }
-  ],
-  "vida": [
-    {
-      "titulo": "Una historia por episodios",
-      "texto": "Conversaciones con respuestas, escenas y vecinos que se acuerdan de lo que hiciste."
-    },
-    {
-      "titulo": "Oficios y dinero",
-      "texto": "Mina, tala, pesca, caza, cocina o reparte. Se cobra por trabajo hecho y se gasta en la ciudad."
-    },
-    {
-      "titulo": "DNI, carnet y coche",
-      "texto": "Regístrate en el Registro Civil, aprueba en la autoescuela y conduce por las calles."
-    },
-    {
-      "titulo": "Tu terreno, protegido",
-      "texto": "Compra un bloque de protección y nadie romperá ni abrirá nada dentro. Hasta 256 × 256."
-    },
-    {
-      "titulo": "Mercado entre jugadores",
-      "texto": "Subastas, tratos cara a cara y tiendas de vecinos que compran lo que consigues."
-    },
-    {
-      "titulo": "Niveles, kits y cajas",
-      "texto": "Del nivel 0 al 120. Cada rango estrena kit y las llaves se ganan jugando."
-    },
-    {
-      "titulo": "Concursos durante el día",
-      "texto": "Pesca, tala, cosecha o caza contrarreloj contra los demás."
-    },
-    {
-      "titulo": "El Hondo, en camino",
-      "texto": "Mazmorras, jefes y cuadrillas de hasta cinco bajo la ciudad. Llega con la próxima versión."
-    }
-  ],
-  "lugares": [
-    {
-      "titulo": "Plaza de las Tres Velas",
-      "texto": "Aquí se llega y desde aquí se va a todas partes. Las tres velas no se apagan nunca.",
-      "imagen": "assets/plaza.webp"
-    },
-    {
-      "titulo": "El Puerto",
-      "texto": "Los encargos llegan por mar. Las historias, también.",
-      "imagen": "assets/puerto.webp"
-    },
-    {
-      "titulo": "El Mercado de Cristal",
-      "texto": "Compra, vende y desconfía de lo barato.",
-      "imagen": "assets/mercado.webp"
-    },
-    {
-      "titulo": "Las Fraguas",
-      "texto": "Quien busca trabajo empieza por aquí.",
-      "imagen": "assets/fundicion.webp"
-    },
-    {
-      "titulo": "Los Tilos",
-      "texto": "Una casa, un jardín y vecinos que saludan.",
-      "imagen": "assets/tilos.webp"
-    }
-  ],
-  "pasos": [
-    {
-      "titulo": "Únete al Discord",
-      "texto": "Allí está la dirección del servidor y quien te echa una mano si algo falla."
-    },
-    {
-      "titulo": "Abre Minecraft Java 26.3",
-      "texto": "Añade el servidor con esa dirección en Multijugador."
-    },
-    {
-      "titulo": "Elige tu contraseña",
-      "texto": "La primera vez te la pide el propio servidor. Protege tu nombre y es la misma del vestidor de esta web."
-    }
-  ]
+  {
+   "valor": 20,
+   "texto": "rangos que se ganan jugando"
+  },
+  {
+   "valor": 154,
+   "texto": "cosméticos que coleccionar"
+  }
+ ],
+ "rangos": [
+  {
+   "id": "portavela",
+   "nombre": "Portavela",
+   "prefijo": "Portavela",
+   "precio": 10,
+   "color": "#e9dcc0",
+   "peso": 110,
+   "lema": "Quien enciende su primera vela y camina con ella por la ciudad.",
+   "ventajas": [
+    "Kit propio cada 7 días: hierro reforzado",
+    "Paga de 25 € del juego cada día",
+    "150 coronas de regalo, una vez",
+    "Mascotas: Abeja de cera y Gato de la plaza",
+    "Emojis ❤ ★ ☀ ☾ ☺ ☹ ✔ ✘",
+    "6 cosméticos exclusivos",
+    "Rol en Discord y Sala de las Velas"
+   ],
+   "enlacePago": "",
+   "visible": true
+  },
+  {
+   "id": "farolero",
+   "nombre": "Farolero",
+   "prefijo": "Farolero",
+   "precio": 20,
+   "color": "#f3cf8a",
+   "peso": 125,
+   "lema": "Quien ilumina las calles para que otros no se pierdan.",
+   "ventajas": [
+    "Kit propio cada 7 días: primeras piezas de diamante",
+    "Paga de 60 € del juego cada día",
+    "350 coronas de regalo, una vez",
+    "Mascotas: Farolillo y Zorro de la ronda",
+    "Emojis ♫ ⚡ ❀ ❄ ☕ ☂ ツ ✉",
+    "6 cosméticos exclusivos",
+    "Mesa de trabajo portátil",
+    "Emojis, mascotas y cosméticos de Portavela"
+   ],
+   "enlacePago": "",
+   "visible": true
+  },
+  {
+   "id": "guardian",
+   "nombre": "Guardián del Cirio",
+   "prefijo": "Guardián",
+   "precio": 40,
+   "color": "#f2ab5c",
+   "peso": 145,
+   "lema": "Quien vela la llama desde los Montes del Cirio.",
+   "ventajas": [
+    "Kit propio cada 7 días: diamante con Cuarta Noche I",
+    "Paga de 120 € del juego cada día",
+    "800 coronas de regalo, una vez",
+    "Mascotas: Lobo del Cirio y Loro de Salitre",
+    "Emojis ⚔ ⚓ ⛏ ♣ ◆ ♨ ✥ ➤",
+    "6 cosméticos exclusivos",
+    "Todo eso de los rangos anteriores",
+    "Mención en los agradecimientos"
+   ],
+   "enlacePago": "",
+   "visible": true
+  },
+  {
+   "id": "linaje",
+   "nombre": "Linaje del Barrio Alto",
+   "prefijo": "Linaje",
+   "precio": 60,
+   "color": "#e8833f",
+   "peso": 165,
+   "lema": "Quien entra en las familias con apellido y escudo.",
+   "ventajas": [
+    "Kit propio cada 7 días: diamante IV completo",
+    "Paga de 200 € del juego cada día",
+    "1300 coronas de regalo, una vez",
+    "Mascotas: Panda del Barrio Alto y Pequeño centinela",
+    "Emojis ⚜ ♕ ☄ ∞ ⚖ ❖ ✎ ☠",
+    "6 cosméticos exclusivos",
+    "Todo eso de los rangos anteriores",
+    "Adelantos visuales en Discord"
+   ],
+   "enlacePago": "",
+   "visible": true
+  },
+  {
+   "id": "custodio",
+   "nombre": "Custodio de las Tres Velas",
+   "prefijo": "Custodio",
+   "precio": 80,
+   "color": "#dc5f3c",
+   "peso": 185,
+   "lema": "Quien responde de las Tres Velas de la plaza, símbolo de la ciudad.",
+   "ventajas": [
+    "Kit propio cada 7 días: diamante y netherita, con 1 tótem",
+    "Paga de 300 € del juego cada día",
+    "1900 coronas de regalo, una vez",
+    "Mascotas: Brasa y Pequeño Ausente",
+    "Emojis ⚠ ☢ ♝ ♜ ♞ ◉ ۞ ♆",
+    "6 cosméticos exclusivos",
+    "Yunque portátil",
+    "Todo eso de los rangos anteriores",
+    "Voto en decisiones estéticas"
+   ],
+   "enlacePago": "",
+   "visible": true
+  },
+  {
+   "id": "heredero",
+   "nombre": "Heredero de la Última Llama",
+   "prefijo": "Heredero",
+   "precio": 100,
+   "color": "#c93c3c",
+   "peso": 205,
+   "lema": "Quien recibe la llama de la Catedral. No hay rango por encima.",
+   "ventajas": [
+    "Kit propio cada 7 días: netherita completa y 2 tótems",
+    "Paga de 450 € del juego cada día",
+    "2600 coronas de regalo, una vez",
+    "Mascotas: Ghast de la Última Llama y Sombra de la Catedral",
+    "Emojis ♚ ♛ ✺ ✦ ☯ ⚄ ♁ ❂",
+    "6 cosméticos exclusivos",
+    "Todo eso de los rangos anteriores",
+    "Lugar en el salón de la fama"
+   ],
+   "enlacePago": "",
+   "visible": true
+  }
+ ],
+ "niveles": [
+  {
+   "nombre": "Novato",
+   "color": "#8fbf7f",
+   "nivel": 0
+  },
+  {
+   "nombre": "Aprendiz",
+   "color": "#b0b7bf",
+   "nivel": 5
+  },
+  {
+   "nombre": "Explorador",
+   "color": "#6fc2a8",
+   "nivel": 10
+  },
+  {
+   "nombre": "Residente",
+   "color": "#e0b36a",
+   "nivel": 16
+  },
+  {
+   "nombre": "Trabajador",
+   "color": "#d98e4a",
+   "nivel": 22
+  },
+  {
+   "nombre": "Artesano",
+   "color": "#c9a36a",
+   "nivel": 28
+  },
+  {
+   "nombre": "Profesional",
+   "color": "#5fa8e6",
+   "nivel": 34
+  },
+  {
+   "nombre": "Mercader",
+   "color": "#7bc67e",
+   "nivel": 40
+  },
+  {
+   "nombre": "Veterano",
+   "color": "#f2d25c",
+   "nivel": 46
+  },
+  {
+   "nombre": "Centinela",
+   "color": "#8fa3b8",
+   "nivel": 52
+  },
+  {
+   "nombre": "Experto",
+   "color": "#f0a830",
+   "nivel": 58
+  },
+  {
+   "nombre": "Farolero",
+   "color": "#ffb347",
+   "nivel": 64
+  },
+  {
+   "nombre": "Élite",
+   "color": "#58d6e8",
+   "nivel": 70
+  },
+  {
+   "nombre": "Cronista",
+   "color": "#d8c8a8",
+   "nivel": 76
+  },
+  {
+   "nombre": "Distinguido",
+   "color": "#c58bf2",
+   "nivel": 82
+  },
+  {
+   "nombre": "Consejero",
+   "color": "#9fb4ff",
+   "nivel": 88
+  },
+  {
+   "nombre": "Veterano de Élite",
+   "color": "#4f8dff",
+   "nivel": 94
+  },
+  {
+   "nombre": "Campanero",
+   "color": "#ffd76a",
+   "nivel": 101
+  },
+  {
+   "nombre": "Leyenda",
+   "color": "#ff8a5c",
+   "nivel": 109
+  },
+  {
+   "nombre": "Residente Supremo",
+   "color": "#ff5c6c",
+   "nivel": 120
+  }
+ ],
+ "normas": [
+  {
+   "titulo": "Respeto",
+   "texto": "Aquí se viene a pasarlo bien. Insultos, acoso y amenazas, no. Picarse jugando vale; ir a por la persona, no."
+  },
+  {
+   "titulo": "Nada de odio",
+   "texto": "Racismo, homofobia, machismo o burlas por una discapacidad: tolerancia cero."
+  },
+  {
+   "titulo": "Vida privada",
+   "texto": "No se cuentan datos reales de nadie: nombre, dirección, teléfono, fotos."
+  },
+  {
+   "titulo": "Sin trampas",
+   "texto": "Ni rayos X, ni volar, ni autoclic, ni macros. Los mods que solo cambian cómo se ve el juego están permitidos."
+  },
+  {
+   "titulo": "Los fallos se avisan",
+   "texto": "Quien avisa de un fallo no tiene castigo. Quien lo aprovecha, sí, y pierde lo ganado."
+  },
+  {
+   "titulo": "Una persona, una historia",
+   "texto": "No uses otra cuenta para esquivar una espera o una sanción. Compartir casa o conexión no es ninguna falta."
+  },
+  {
+   "titulo": "Lo ajeno no se toca",
+   "texto": "No se destroza ni se vacía la casa de nadie, esté protegida o no."
+  },
+  {
+   "titulo": "Pelear, fuera",
+   "texto": "Fuera de la ciudad hay PvP. Perseguir siempre al mismo, o esperarle donde aparece, no."
+  },
+  {
+   "titulo": "Tratos limpios",
+   "texto": "Usa /trade y /ah. Prometer algo y no darlo es estafar."
+  },
+  {
+   "titulo": "Sin spam",
+   "texto": "No repitas mensajes, no escribas todo en mayúsculas y no anuncies otros servidores."
+  },
+  {
+   "titulo": "Que vaya fluido",
+   "texto": "Nada hecho para dar tirones. Si una granja molesta, el equipo la apaga y te avisa."
+  },
+  {
+   "titulo": "Nombres y DNI",
+   "texto": "Ningún nombre puede ofender ni hacerse pasar por el equipo."
+  },
+  {
+   "titulo": "El equipo",
+   "texto": "Juega con las mismas normas y todo lo que hace queda apuntado. Una sanción siempre se puede reclamar."
+  }
+ ],
+ "vida": [
+  {
+   "titulo": "Una historia por episodios",
+   "texto": "Conversaciones con respuestas, escenas y vecinos que se acuerdan de lo que hiciste."
+  },
+  {
+   "titulo": "Oficios y dinero",
+   "texto": "Mina, tala, pesca, caza, cocina o reparte. Se cobra por trabajo hecho y se gasta en la ciudad."
+  },
+  {
+   "titulo": "DNI, carnet y coche",
+   "texto": "Regístrate en el Registro Civil, aprueba en la autoescuela y conduce por las calles."
+  },
+  {
+   "titulo": "Tu terreno, protegido",
+   "texto": "Compra un bloque de protección y nadie romperá ni abrirá nada dentro. Hasta 256 × 256."
+  },
+  {
+   "titulo": "Mercado entre jugadores",
+   "texto": "Subastas, tratos cara a cara y tiendas de vecinos que compran lo que consigues."
+  },
+  {
+   "titulo": "Niveles, kits y cajas",
+   "texto": "Del nivel 0 al 120. Cada rango estrena kit y las llaves se ganan jugando."
+  },
+  {
+   "titulo": "Concursos durante el día",
+   "texto": "Pesca, tala, cosecha o caza contrarreloj contra los demás."
+  },
+  {
+   "titulo": "El Hondo, en camino",
+   "texto": "Mazmorras, jefes y cuadrillas de hasta cinco bajo la ciudad. Llega con la próxima versión."
+  }
+ ],
+ "lugares": [
+  {
+   "titulo": "Plaza de las Tres Velas",
+   "texto": "Aquí se llega y desde aquí se va a todas partes. Las tres velas no se apagan nunca.",
+   "imagen": "assets/plaza.webp"
+  },
+  {
+   "titulo": "El Puerto",
+   "texto": "Los encargos llegan por mar. Las historias, también.",
+   "imagen": "assets/puerto.webp"
+  },
+  {
+   "titulo": "El Mercado de Cristal",
+   "texto": "Compra, vende y desconfía de lo barato.",
+   "imagen": "assets/mercado.webp"
+  },
+  {
+   "titulo": "Las Fraguas",
+   "texto": "Quien busca trabajo empieza por aquí.",
+   "imagen": "assets/fundicion.webp"
+  },
+  {
+   "titulo": "Los Tilos",
+   "texto": "Una casa, un jardín y vecinos que saludan.",
+   "imagen": "assets/tilos.webp"
+  }
+ ],
+ "pasos": [
+  {
+   "titulo": "Únete al Discord",
+   "texto": "Allí está la dirección del servidor y quien te echa una mano si algo falla."
+  },
+  {
+   "titulo": "Abre Minecraft Java 26.3",
+   "texto": "Añade el servidor con esa dirección en Multijugador."
+  },
+  {
+   "titulo": "Elige tu contraseña",
+   "texto": "La primera vez te la pide el propio servidor. Protege tu nombre y es la misma del vestidor de esta web."
+  }
+ ],
+ "kits": [
+  {
+   "id": "pack_5",
+   "nombre": "Vecino Preparado",
+   "precio": 5,
+   "color": "#c9a36a",
+   "lema": "Para empezar con buen pie.",
+   "contenido": [
+    "Armadura de hierro completa, Protección III",
+    "Casco con Luz de Farol",
+    "Espada, pico y comida"
+   ],
+   "visible": true
+  },
+  {
+   "id": "pack_10",
+   "nombre": "Turno de Noche",
+   "precio": 10,
+   "color": "#8fa3b8",
+   "lema": "Para quien sale cuando todos vuelven.",
+   "contenido": [
+    "Mezcla de hierro y diamante con adorno propio",
+    "Espada con Cuarta Noche I",
+    "Arco, flechas y 4 manzanas doradas"
+   ],
+   "visible": true
+  },
+  {
+   "id": "pack_20",
+   "nombre": "Minero de Poniente",
+   "precio": 20,
+   "color": "#4fd1c5",
+   "lema": "Para bajar y volver con la bolsa llena.",
+   "contenido": [
+    "Diamante completo, Protección III",
+    "Dos picos: uno con Tres Golpes I",
+    "Mano de Fermina para fundir al picar"
+   ],
+   "visible": true
+  },
+  {
+   "id": "pack_40",
+   "nombre": "Gente de Salitre",
+   "precio": 40,
+   "color": "#3f8fd6",
+   "lema": "El mar entero para ti.",
+   "contenido": [
+    "Diamante IV con Reparación",
+    "Tridente y 1 tótem",
+    "Cinco encantamientos mágicos"
+   ],
+   "visible": true
+  },
+  {
+   "id": "pack_60",
+   "nombre": "Cazador de la Cuarta Noche",
+   "precio": 60,
+   "color": "#a66bff",
+   "lema": "Lo que otros temen, tú lo persigues.",
+   "contenido": [
+    "Espada, casco y botas de netherita",
+    "Cuarta Noche II y Vecino de Más II",
+    "Abrigo para Dos II"
+   ],
+   "visible": true
+  },
+  {
+   "id": "pack_90",
+   "nombre": "Herencia de Fermina",
+   "precio": 90,
+   "color": "#f0a830",
+   "lema": "Para levantar y excavar a lo grande.",
+   "contenido": [
+    "Netherita completa",
+    "Tres Golpes II y Mano de Fermina",
+    "2 cajas de shulker y 32 diamantes"
+   ],
+   "visible": true
+  },
+  {
+   "id": "pack_120",
+   "nombre": "De los Ausentes",
+   "precio": 120,
+   "color": "#5fe6ec",
+   "lema": "Para llegar donde no llega nadie.",
+   "contenido": [
+    "Netherita completa y élitros",
+    "Cuarta Noche III",
+    "Armadura mágica de nivel II y 3 tótems"
+   ],
+   "visible": true
+  },
+  {
+   "id": "pack_180",
+   "nombre": "De la Última Vida",
+   "precio": 180,
+   "color": "#ff5c6c",
+   "lema": "El kit más completo del servidor.",
+   "contenido": [
+    "Netherita completa, Protección V",
+    "Espada, maza, pico, hacha y élitros",
+    "Toda la magia de Velaria al máximo",
+    "5 tótems"
+   ],
+   "visible": true
+  }
+ ]
 }

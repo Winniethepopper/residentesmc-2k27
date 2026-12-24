@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Grenze+Gotisch:wght@500;700&display=swap">
-<link rel="stylesheet" href="estilos.css?v=2">
+<link rel="stylesheet" href="estilos.css?v=4">
 </head>
 <body>
 <a class="saltar" href="#rangos">Saltar a los rangos</a>
@@ -24,7 +24,7 @@
   <div class="ancho barra-fila">
     <a class="marca" href="#inicio"><img src="assets/icono.png" alt="" width="44" height="44"><span>ResidentesMC <b>2K27</b></span></a>
     <nav class="nav" id="nav" aria-label="Principal">
-      <a href="#vida">Qué hacer</a><a href="#mundos">Los mundos</a><a href="#lugares">Velaria</a><a href="#vestidor">Vestidor</a><a href="#rangos">Rangos</a><a href="#entrar">Cómo entrar</a><a href="#normas">Normas</a>
+      <a href="#vida">Qué hacer</a><a href="#mundos">Los mundos</a><a href="#lugares">Velaria</a><a href="#vestidor">Vestidor</a><a href="#rangos">Rangos</a><a href="#kits">Kits</a><a href="#entrar">Cómo entrar</a><a href="#normas">Normas</a>
     </nav>
     <a class="boton chico js-discord" href="#discord">Discord</a>
     <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
@@ -95,6 +95,8 @@
     </div>
   </section>
 
+  <section class="kits" id="kits"><div class="ancho"><div class="cabecera sube"><h2 data-t="kitsTitulo"></h2><p data-t="kitsTexto"></p></div><div class="estante" id="estante"></div></div></section>
+
   <section class="niveles" id="niveles"><div class="ancho"><div class="cabecera sube"><h2 data-t="nivelesTitulo"></h2><p data-t="nivelesTexto"></p></div></div><div class="cinta" id="cinta"></div></section>
 
   <section class="entrar" id="entrar"><div class="ancho"><div class="cabecera sube"><h2 data-t="pasosTitulo"></h2><p data-t="pasosTexto"></p></div><ol class="pasos" id="pasos"></ol></div></section>
@@ -112,6 +114,6 @@
 </dialog>
 <div class="toast" id="toast" role="status"></div>
 <noscript><p style="padding:2rem;text-align:center">Esta página necesita JavaScript para mostrar los rangos y los precios.</p></noscript>
-<script src="app.js?v=3" type="module"></script>
+<script src="app.js?v=4" type="module"></script>
 </body>
 </html>

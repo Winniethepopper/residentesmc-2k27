@@ -1,11 +1,11 @@
 // El vestidor: probarse todo sin cuenta, y con la cuenta del servidor ponérselo de verdad.
-import { Muneco, dibujo } from './muneco.js?v=3';
+import { Muneco, dibujo } from './muneco.js?v=4';
 
 const $ = (s, d = document) => d.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const HUECOS = { COLOR: 'Color del nombre', TITULO: 'Título', PREFIJO: 'Delante del nombre', SUFIJO: 'Detrás del nombre', PARTICULAS: 'Estela', ENTRADA: 'Al entrar', MUERTE: 'Al morir', RESURRECCION: 'Al resucitar' };
+const HUECOS = { COLOR: 'Color del nombre', TITULO: 'Título', PREFIJO: 'Delante del nombre', SUFIJO: 'Detrás del nombre', PARTICULAS: 'Estela', ENTRADA: 'Al entrar', MUERTE: 'Al morir', RESURRECCION: 'Al resucitar', MASCOTA: 'Mascota' };
 const PLANO = { ALIVE: 'Solo entre los vivos', DEAD: 'Solo en el Inframundo' };
-const EFECTO = ['PARTICULAS', 'ENTRADA', 'MUERTE', 'RESURRECCION'];
+const EFECTO = ['PARTICULAS', 'ENTRADA', 'MUERTE', 'RESURRECCION', 'MASCOTA'];
 const CLAVE = 'rmc-vestidor';
 
 export async function abreVestidor({ api, quieto, toast, discord, alEntrar }) {
@@ -16,6 +16,9 @@ export async function abreVestidor({ api, quieto, toast, discord, alEntrar }) {
   try { sesion = sessionStorage.getItem(CLAVE); } catch { /* navegador sin almacenamiento */ }
   const guarda = (s) => { sesion = s; try { s ? sessionStorage.setItem(CLAVE, s) : sessionStorage.removeItem(CLAVE); } catch { /* igual */ } };
   const de = (id) => catalogo.find((c) => c.id === id);
+  const suya = (c) => muestra.find((m) => m.id === c.id);
+  // En el juego, los exclusivos llevan detrás el nombre de su rango: aquí ya se dice debajo.
+  const corto = (c) => c.nombre.split(' · ')[0];
   const lleva = (h) => h in prueba ? prueba[h] : puesto[h] ?? null;
 
   async function pide(ruta, datos) {
@@ -38,7 +41,7 @@ export async function abreVestidor({ api, quieto, toast, discord, alEntrar }) {
   function pintaRotulo() {
     const v = (h) => de(lleva(h))?.valor, nombre = yo?.nick ?? 'TuNick', color = v('COLOR') ?? '#f2eee6';
     $('#rotulo').innerHTML = `${v('TITULO') ? `<small>[${esc(v('TITULO'))}]</small> ` : ''}<b style="color:${/^#[0-9a-f]{6}$/i.test(color) ? color : '#f2eee6'}">${v('PREFIJO') ? esc(v('PREFIJO')) + ' ' : ''}${esc(nombre)}${v('SUFIJO') ? ' ' + esc(v('SUFIJO')) : ''}</b>`;
-    muneco.ponEstela(v('PARTICULAS') ?? null);
+    muneco.ponEstela(v('PARTICULAS') ?? null); muneco.mascota = v('MASCOTA') ?? null;
   }
   function pintaCuenta() {
     const e = $('#cuenta');
@@ -72,7 +75,7 @@ export async function abreVestidor({ api, quieto, toast, discord, alEntrar }) {
   function estadoDe(c) {
     if (yo ? c.mio : c.gratis) return lleva(c.hueco) === c.id && !(c.hueco in prueba) ? 'Puesto' : yo ? 'Tuyo' : 'Gratis';
     // De dónde sale lo que no tiene precio solo lo sabe la muestra: el juego no lo cuenta.
-    return c.coronas ? `${c.coronas} coronas` : muestra.find((m) => m.id === c.id)?.origen ?? 'Se consigue en el juego';
+    return c.coronas ? `${c.coronas} coronas` : suya(c)?.origen ?? 'Se consigue en el juego';
   }
   function icono(c) {
     if (c.hueco === 'COLOR') return `<i class="muestra" style="background:${/^#[0-9a-f]{6}$/i.test(c.valor) ? c.valor : '#fff'}"></i>`;
@@ -82,9 +85,9 @@ export async function abreVestidor({ api, quieto, toast, discord, alEntrar }) {
   function pintaArmario() {
     $('#huecos').innerHTML = Object.entries(HUECOS).map(([k, n]) => `<button type="button" role="tab" data-hueco="${k}" aria-selected="${k === hueco}" tabindex="${k === hueco ? 0 : -1}">${n}</button>`).join('');
     const orden = (c) => (yo ? c.mio : c.gratis) ? 0 : 1;
-    $('#perchas').innerHTML = catalogo.filter((c) => c.hueco === hueco).sort((a, b) => orden(a) - orden(b)).map((c) => `<button type="button" class="percha${orden(c) ? ' ajeno' : ''}" data-cosmetico="${esc(c.id)}" aria-pressed="${lleva(hueco) === c.id}">${icono(c)}<span><b>${esc(c.nombre)}</b><small>${estadoDe(c)}${c.plano ? `<br>${PLANO[c.plano] ?? ''}` : ''}</small></span></button>`).join('');
+    $('#perchas').innerHTML = catalogo.filter((c) => c.hueco === hueco).sort((a, b) => orden(a) - orden(b)).map((c) => `<button type="button" class="percha${orden(c) ? ' ajeno' : ''}" data-cosmetico="${esc(c.id)}" aria-pressed="${lleva(hueco) === c.id}">${icono(c)}<span><b>${esc(corto(c))}</b><small>${estadoDe(c)}${suya(c)?.efecto ? `<br>${esc(suya(c).efecto)}` : ''}${c.plano ? `<br>${PLANO[c.plano] ?? ''}` : ''}</small></span></button>`).join('');
     const c = de(lleva(hueco)), n = $('#notaVestidor');
-    n.textContent = !c ? 'Pulsa uno para verlo en el personaje.' : !yo ? `Probando «${c.nombre}». Entra con tu cuenta para llevarlo en el juego.` : c.mio && !(hueco in prueba) ? `Llevas «${c.nombre}». Púlsalo otra vez para quitártelo.` : `Probando «${c.nombre}». Todavía no es tuyo, así que en el juego no cambia nada.`;
+    n.textContent = !c ? 'Pulsa uno para verlo en el personaje.' : !yo ? `Probando «${corto(c)}». Entra con tu cuenta para llevarlo en el juego.` : c.mio && !(hueco in prueba) ? `Llevas «${corto(c)}». Púlsalo otra vez para quitártelo.` : `Probando «${corto(c)}». Todavía no es tuyo, así que en el juego no cambia nada.`;
   }
   function pinta() { pintaCuenta(); pintaRotulo(); pintaArmario(); }
 
@@ -97,7 +100,7 @@ export async function abreVestidor({ api, quieto, toast, discord, alEntrar }) {
   $('#perchas').onclick = async (e) => {
     const b = e.target.closest('[data-cosmetico]'); if (!b || ocupado) return;
     const c = de(b.dataset.cosmetico), h = c.hueco, quitar = lleva(h) === c.id, foco = () => $(`[data-cosmetico="${c.id}"]`)?.focus();
-    if (!quitar && EFECTO.includes(h) && h !== 'PARTICULAS') muneco.estalla(c.valor);
+    if (!quitar && EFECTO.includes(h) && h !== 'PARTICULAS' && h !== 'MASCOTA') muneco.estalla(c.valor);
     if (!yo || !c.mio) { if (quitar) delete prueba[h]; else prueba[h] = c.id; pintaRotulo(); pintaArmario(); foco(); return; }
     ocupado = true; const antes = { ...prueba }; prueba[h] = quitar ? null : c.id; pintaRotulo(); b.setAttribute('aria-pressed', !quitar);
     try { const otras = { ...prueba }; delete otras[h]; recibe(await pide('armario', quitar ? { quitar: h } : { poner: c.id })); prueba = otras; toast(quitar ? 'Quitado en el juego' : 'Puesto en el juego'); }
