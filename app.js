@@ -1,6 +1,6 @@
 // Todo lo que se ve sale de datos/tienda.json, que se cambia desde el panel.
-import { abreVestidor } from './vestidor.js?v=4';
-import { apertura } from './apertura.js?v=3';
+import { abreVestidor } from './vestidor.js?v=5';
+import { apertura } from './apertura.js?v=4';
 
 const $ = (s, d = document) => d.querySelector(s), $$ = (s, d = document) => [...d.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -135,8 +135,9 @@ function hecho(r, n, codigo) {
 // --- Movimiento
 const barra = $('#barra'), portal = $('#portal'), cruce = $('#mundos');
 const avance = (e) => { const b = e.getBoundingClientRect(); return limite(-b.top / (b.height - innerHeight)); };
-const enlaces = $$('.nav a').filter((a) => !$(a.hash).hidden), destinos = enlaces.map((a) => $(a.hash));
-$$('.nav a').forEach((a) => { a.hidden = $(a.hash).hidden; });
+// Un enlace del menú puede llevar a otra página: esos no señalan ningún apartado.
+const deAqui = $$('.nav a').filter((a) => a.hash && $(a.hash)); deAqui.forEach((a) => { a.hidden = $(a.hash).hidden; });
+const enlaces = deAqui.filter((a) => !a.hidden), destinos = enlaces.map((a) => $(a.hash));
 const bajado = () => limite(avance(portal) / .9), mueve = apertura({ portal, lee: bajado, quieto });
 let enCola = false;
 function fotograma() {

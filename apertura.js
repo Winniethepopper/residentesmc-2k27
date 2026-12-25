@@ -58,7 +58,7 @@ export function apertura({ portal, lee, quieto }) {
   const $ = (s) => portal.querySelector(s), fijo = $('.portal-fijo'), emblema = $('.emblema'), ciudad = $('.ciudad'), foto = $('.ciudad img'), cAro = $('#aro'), cChi = $('#chispas');
   const pon = (n, v) => portal.style.setProperty(n, v.toFixed(4));
   const clases = (p) => { portal.classList.toggle('abriendo', p > .33); portal.classList.toggle('abierto', p >= .999); };
-  // Con las animaciones del sistema apagadas el aro también se abre, porque lo mueve quien baja: sin temblor, giro ni destello fuerte.
+  // El giro y la entrada los mueve quien baja, así que van siempre. Con las animaciones del sistema apagadas se quitan el temblor y el destello fuerte.
   const brio = quieto ? 0 : 1;
 
   const g = cChi.getContext('2d'), quema = fuego(cAro); if (!quema) cAro.remove();
@@ -79,14 +79,16 @@ export function apertura({ portal, lee, quieto }) {
     const luz = 1.09 * tramo(.015, .25, p), calor = tramo(.05, .33, p), abre = tramo(.345, .47, p), crece = tramo(.45, .97, p), final = 1 - tramo(.9, .995, p), flash = pico(.365, .042, p) * (brio || .3);
     const R = r0 * (tope / r0) ** (crece ** 1.25), x = x0 + (W / 2 - x0) * crece, y = y0 + (H / 2 - y0) * crece, temblor = (calor * (1 - abre) * 2.2 + flash * 9) * brio;
     pon('--s', tramo(.02, .17, p)); pon('--n', calor); pon('--o', crece); clases(p);
-    emblema.style.transform = `translate(${((x - x0) + (Math.random() - .5) * temblor).toFixed(1)}px,${((y - y0) + (Math.random() - .5) * temblor).toFixed(1)}px) scale(${(1 + calor * .035 + (R / r0 - 1) * 1.1).toFixed(4)})`;
+    emblema.style.transform = `translate(${((x - x0) + (Math.random() - .5) * temblor).toFixed(1)}px,${((y - y0) + (Math.random() - .5) * temblor).toFixed(1)}px) scale(${(1 + calor * .035 + (R / r0 - 1) * 1.1).toFixed(4)}) rotate(${(-160 * tramo(.27, .62, p)).toFixed(2)}deg)`;
     emblema.style.opacity = 1 - tramo(.4, .62, p); emblema.style.filter = p > .01 ? `brightness(${(1 + calor * .35 + flash * 1.6).toFixed(3)})` : '';
     // El hueco va un pelo por dentro del fuego, para que el borde nunca se vea recortado.
     const hueco = R * (abre + .035 * Math.sin(abre * Math.PI)); ciudad.style.clipPath = p > .985 ? 'none' : `circle(${hueco.toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`;
-    foto.style.transformOrigin = `${x}px ${y}px`; foto.style.transform = `scale(${(1 + (.2 + .55 * brio) * (1 - tramo(.34, .99, p))).toFixed(4)}) rotate(${(-7 * brio * (1 - tramo(.34, .95, p))).toFixed(3)}deg)`;
+    foto.style.transformOrigin = `${x}px ${y}px`;
+    // Por el hueco la ciudad llega dando vueltas; al entrar, se viene encima.
+    foto.style.transform = `scale(${(1.12 + .2 * tramo(.36, .97, p) + .5 * pico(.52, .15, p)).toFixed(4)}) rotate(${(-150 * (1 - tramo(.33, .65, p))).toFixed(3)}deg)`;
     if (quema && p < .999) {
       const onda = limite((p - .355) / .2);
-      quema({ x, y, K, R, W: Math.max(9, r0 * .05) * (1 + crece * 1.5), T: t, L: luz, H: calor * final, F: flash * .9, S: r0 * (.2 + onda * 3.4), A: onda > 0 && onda < 1 ? (1 - onda) ** 1.5 * 1.5 : 0, G: tramo(.12, .36, p) * (1 - tramo(.62, .92, p)), I: .85 * (1 - tramo(.02, .2, p)), D: abre > 0 && abre < 1 ? R * abre : 0 }, H, p < .004 ? r0 * 1.35 : 0);
+      quema({ x, y, K, R, W: Math.max(9, r0 * .05) * (1 + crece * 1.5), T: t + p * 11, L: luz, H: calor * final, F: flash * .9, S: r0 * (.2 + onda * 3.4), A: onda > 0 && onda < 1 ? (1 - onda) ** 1.5 * 1.5 : 0, G: tramo(.12, .36, p) * (1 - tramo(.62, .92, p)), I: .85 * (1 - tramo(.02, .2, p)), D: abre > 0 && abre < 1 ? R * abre : 0 }, H, p < .004 ? r0 * 1.35 : 0);
       cAro.style.opacity = final;
     }
     // Chispas: saltan del aro ya encendido, más cuanto más deprisa se baja.

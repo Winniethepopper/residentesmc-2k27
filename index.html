@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Grenze+Gotisch:wght@500;700&display=swap">
-<link rel="stylesheet" href="estilos.css?v=6">
+<link rel="stylesheet" href="estilos.css?v=7">
 </head>
 <body>
 <a class="saltar" href="#rangos">Saltar a los rangos</a>
@@ -24,8 +24,9 @@
   <div class="ancho barra-fila">
     <a class="marca" href="#inicio"><img src="assets/icono.png" alt="" width="44" height="44"><span>ResidentesMC <b>2K27</b></span></a>
     <nav class="nav" id="nav" aria-label="Principal">
-      <a href="#vida">Qué hacer</a><a href="#mundos">Los mundos</a><a href="#lugares">Velaria</a><a href="#vestidor">Vestidor</a><a href="#rangos">Rangos</a><a href="#kits">Kits</a><a href="#entrar">Cómo entrar</a><a href="movil.html">Mi móvil</a><a href="#normas">Normas</a>
+      <a href="#vida">Qué hacer</a><a href="#mundos">Los mundos</a><a href="#lugares">Velaria</a><a href="#vestidor">Vestidor</a><a href="#rangos">Rangos</a><a href="#kits">Kits</a><a href="#entrar">Cómo entrar</a><a href="#normas">Normas</a>
     </nav>
+    <a class="boton chico linea" href="#movil">Móvil</a>
     <a class="boton chico js-discord" href="#discord">Discord</a>
     <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
   </div>
@@ -104,6 +105,13 @@
 
   <section class="normas" id="normas"><div class="ancho"><h2 class="sube" data-t="normasTitulo"></h2><div id="listaNormas"></div></div></section>
 
+  <section class="movil" id="movil"><div class="ancho movil-fila sube">
+    <div><h2>Verifícate con tu móvil</h2><p>Para entrar en tu cuenta hará falta tu visto bueno. Aunque alguien sepa tu contraseña, no podrá entrar.</p>
+      <ol><li>Abre la página en el móvil y entra con tu nombre y tu contraseña del servidor.</li><li>En el juego, escribe el código que te enseña: <code>/movil 123456</code></li><li>Desde entonces, al entrar tocas en el móvil el número que ves en el juego.</li></ol>
+      <a class="boton grande" href="movil.html">Verificarme en este dispositivo</a></div>
+    <figure><img src="assets/qr-movil.png" alt="Código QR que abre la página de verificación" width="260" height="260"><figcaption>Apunta aquí con la cámara del móvil</figcaption></figure>
+  </div></section>
+
   <section class="discord" id="discord"><div class="ancho sube"><h2 data-t="discordTitulo"></h2><p data-t="discordTexto"></p><a class="boton grande js-discord" href="#discord">Entrar en Discord</a><p class="aviso-discord" id="sinDiscord" hidden>La invitación se publicará aquí muy pronto.</p></div></section>
 </main>
 
@@ -115,6 +123,6 @@
 </dialog>
 <div class="toast" id="toast" role="status"></div>
 <noscript><p style="padding:2rem;text-align:center">Esta página necesita JavaScript para mostrar los rangos y los precios.</p></noscript>
-<script src="app.js?v=6" type="module"></script>
+<script src="app.js?v=7" type="module"></script>
 </body>
 </html>

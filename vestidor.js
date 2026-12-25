@@ -6,14 +6,15 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(
 const HUECOS = { COLOR: 'Color del nombre', TITULO: 'Título', PREFIJO: 'Delante del nombre', SUFIJO: 'Detrás del nombre', PARTICULAS: 'Estela', ENTRADA: 'Al entrar', MUERTE: 'Al morir', RESURRECCION: 'Al resucitar', MASCOTA: 'Mascota' };
 const PLANO = { ALIVE: 'Solo entre los vivos', DEAD: 'Solo en el Inframundo' };
 const EFECTO = ['PARTICULAS', 'ENTRADA', 'MUERTE', 'RESURRECCION', 'MASCOTA'];
-const CLAVE = 'rmc-vestidor';
+const CLAVE = 'rmc-vestidor', NOMBRE = 'rmc-nombre';
 
 export async function abreVestidor({ api, quieto, toast, discord, alEntrar }) {
   const muestra = await (await fetch('datos/cosmeticos.json', { cache: 'no-cache' })).json();
   const muneco = new Muneco($('#tarima'), { quieto });
   // puesto: lo guardado en el juego. prueba: lo que solo se está mirando aquí (null = quitado).
-  let catalogo = muestra, yo = null, puesto = {}, prueba = {}, hueco = 'COLOR', abierto = null, ocupado = false, sesion = null;
+  let catalogo = muestra, yo = null, puesto = {}, prueba = {}, hueco = 'COLOR', abierto = null, ocupado = false, sesion = null, nombre = '', busca = 0;
   try { sesion = sessionStorage.getItem(CLAVE); } catch { /* navegador sin almacenamiento */ }
+  try { nombre = localStorage.getItem(NOMBRE) ?? ''; if (!/^\w{1,16}$/.test(nombre)) nombre = ''; } catch { /* igual */ }
   const guarda = (s) => { sesion = s; try { s ? sessionStorage.setItem(CLAVE, s) : sessionStorage.removeItem(CLAVE); } catch { /* igual */ } };
   const de = (id) => catalogo.find((c) => c.id === id);
   const suya = (c) => muestra.find((m) => m.id === c.id);
@@ -35,12 +36,23 @@ export async function abreVestidor({ api, quieto, toast, discord, alEntrar }) {
     recibe(a); pinta(); alEntrar(a.nick);
     try { const s = await pide('skin'); if (yo) await muneco.ponSkin(s.skin, s.fina); } catch { /* se queda con la de casa */ }
   }
-  function fuera() { guarda(null); yo = null; catalogo = muestra; puesto = {}; prueba = {}; muneco.ponSkin(null); pinta(); }
+  function fuera() { guarda(null); yo = null; catalogo = muestra; puesto = {}; prueba = {}; muneco.ponSkin(null); pinta(); if (nombre) miraNombre(nombre); }
+  /** Verse con solo el nombre: la skin es pública. Lo que ya es suyo solo se sabe entrando con la cuenta. */
+  async function miraNombre(n) {
+    const vez = ++busca, di = (t) => { const e = $('#miAviso'); if (e && vez === busca) e.textContent = t; };
+    nombre = n; try { localStorage.setItem(NOMBRE, n); } catch { /* igual */ }
+    pintaRotulo(); alEntrar(n); di('Buscando tu skin…');
+    try {
+      const r = await fetch(`${api}/api/skin?nick=${encodeURIComponent(n)}`, { signal: AbortSignal.timeout(15000) }); if (!r.ok) throw new Error();
+      const s = await r.json(); if (vez !== busca || yo) return;
+      await muneco.ponSkin(s.skin, s.fina); di(s.skin ? 'Ese eres tú. Elige un cosmético para probártelo.' : 'Ese nombre no tiene skin de Minecraft: te prestamos una. Elige un cosmético para probártelo.');
+    } catch { di('Ahora no se puede traer tu skin, pero puedes probarte todo con tu nombre.'); }
+  }
 
   // --- Dibujar
   function pintaRotulo() {
-    const v = (h) => de(lleva(h))?.valor, nombre = yo?.nick ?? 'TuNick', color = v('COLOR') ?? '#f2eee6';
-    $('#rotulo').innerHTML = `${v('TITULO') ? `<small>[${esc(v('TITULO'))}]</small> ` : ''}<b style="color:${/^#[0-9a-f]{6}$/i.test(color) ? color : '#f2eee6'}">${v('PREFIJO') ? esc(v('PREFIJO')) + ' ' : ''}${esc(nombre)}${v('SUFIJO') ? ' ' + esc(v('SUFIJO')) : ''}</b>`;
+    const v = (h) => de(lleva(h))?.valor, quien = yo?.nick ?? (nombre || 'TuNick'), color = v('COLOR') ?? '#f2eee6';
+    $('#rotulo').innerHTML = `${v('TITULO') ? `<small>[${esc(v('TITULO'))}]</small> ` : ''}<b style="color:${/^#[0-9a-f]{6}$/i.test(color) ? color : '#f2eee6'}">${v('PREFIJO') ? esc(v('PREFIJO')) + ' ' : ''}${esc(quien)}${v('SUFIJO') ? ' ' + esc(v('SUFIJO')) : ''}</b>`;
     muneco.ponEstela(v('PARTICULAS') ?? null); muneco.mascota = v('MASCOTA') ?? null;
   }
   function pintaCuenta() {
@@ -53,17 +65,20 @@ export async function abreVestidor({ api, quieto, toast, discord, alEntrar }) {
       $('#sale').onclick = async () => { try { await pide('salir', {}); } catch { /* se sale igualmente */ } fuera(); };
       return;
     }
+    if ($('#acceso') && api && abierto !== false) return;
+    const mirate = `<form class="mirate" id="mirate"><h3>Mírate con tu nombre</h3><div class="campo"><label for="miNombre">Tu nombre en Minecraft</label><input id="miNombre" maxlength="16" pattern="[A-Za-z0-9_]{1,16}" title="Letras, números y _" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc($('#miNombre')?.value ?? nombre)}" required></div><button class="boton">Ver mi personaje</button><p class="pequeno" id="miAviso" role="status">${esc($('#miAviso')?.textContent ?? '')}</p></form>`;
+    const oye = () => { $('#mirate').onsubmit = (ev) => { ev.preventDefault(); miraNombre($('#miNombre').value.trim()); }; };
     if (!api || abierto === false) {
-      e.innerHTML = `<h3>Pruébatelo todo</h3><p>El acceso con tu cuenta está cerrado: el servidor no está conectado con la web ahora mismo.</p><p>Mientras, puedes mirar todos los cosméticos sobre el personaje.</p>${discord ? `<a class="boton linea" target="_blank" rel="noopener" href="${esc(discord)}">Avisos en Discord</a>` : ''}`;
+      e.innerHTML = `${mirate}<p>Para ponértelos de verdad en el juego hay que entrar con la cuenta, y ahora el servidor está apagado.</p>${discord ? `<a class="boton linea" target="_blank" rel="noopener" href="${esc(discord)}">Avisos en Discord</a>` : ''}`; oye();
       return;
     }
-    if ($('#acceso')) return;
-    e.innerHTML = `<h3>Entra con tu cuenta</h3><form id="acceso">
+    e.innerHTML = `${mirate}<h3>Póntelos en el juego</h3><form id="acceso">
       <div class="campo"><label for="aNick">Nombre en Minecraft</label><input id="aNick" name="username" maxlength="16" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
       <div class="campo"><label for="aClave">Contraseña del servidor</label><input id="aClave" name="password" type="password" maxlength="64" autocomplete="current-password" required></div>
       <details class="codigo2"><summary>Uso código de verificación</summary><div class="campo"><label for="aCodigo">Código de 6 cifras</label><input id="aCodigo" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></div></details>
       <p class="error" role="alert"></p><button class="boton">Entrar</button></form>
       <p class="pequeno">Es la misma que escribes al entrar al servidor, no la de Microsoft. La comprueba el servidor y la web no la guarda.</p>`;
+    oye();
     $('#acceso').onsubmit = async (ev) => {
       ev.preventDefault(); const er = $('.error', e), b = $('.boton', e); er.textContent = ''; b.disabled = true; b.textContent = 'Comprobando…';
       try {
@@ -110,6 +125,7 @@ export async function abreVestidor({ api, quieto, toast, discord, alEntrar }) {
 
   pinta();
   if (sesion && api) pide('armario').then(dentro).catch((x) => { if (x.status === 401) toast(x.message); });
+  if (nombre && !sesion) miraNombre(nombre);
   /** La portada avisa de si el servidor está escuchando. */
   return (si) => { if (si !== abierto && !yo) { abierto = si; pintaCuenta(); } };
 }
