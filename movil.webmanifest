@@ -1,0 +1,1 @@
+{ "name": "ResidentesMC: mi móvil", "short_name": "Residentes", "start_url": "movil.html", "scope": "./", "display": "standalone", "background_color": "#0f0d10", "theme_color": "#0f0d10", "icons": [{ "src": "assets/icono.png", "sizes": "any", "type": "image/png" }] }

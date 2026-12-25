@@ -1,0 +1,18 @@
+:root{--noche:#0f0d10;--piedra:#19161b;--borde:#57505a;--hueso:#f2eee6;--ceniza:#b3aca4;--ambar:#f0a830;--oro:#f0c850;--brasa:#e5484d;--alma:#4fd1c5;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--noche);color:var(--hueso);font:500 1.15rem/1.5 "Alegreya Sans",system-ui,sans-serif;padding:max(20px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:11px;font:700 1.4rem "Grenze Gotisch",Georgia,serif}header b{color:var(--ambar)}header img{border-radius:50%}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;width:100%;max-width:430px;margin:0 auto;padding:28px 0}
+h1,p,ol{margin:0}h1{font:700 2.5rem/1.05 "Grenze Gotisch",Georgia,serif;text-wrap:balance}
+p,ol{color:var(--ceniza)}p b,ol b,code{color:var(--hueso)}ol{padding-left:1.3em;display:grid;gap:8px}code{font:700 1em ui-monospace,Consolas,monospace;white-space:nowrap}
+form{display:grid;gap:16px}label{display:grid;gap:6px;font-weight:700}
+input{min-height:54px;width:100%;padding:0 16px;border:1px solid var(--borde);border-radius:4px;background:var(--piedra);color:inherit;font:inherit}
+button,.boton{display:flex;align-items:center;justify-content:center;min-height:54px;width:100%;padding:0 20px;border:0;border-radius:4px;background:linear-gradient(var(--oro),var(--ambar));color:#1b1206;font:800 1.15rem "Alegreya Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.linea{background:none;color:var(--hueso);box-shadow:inset 0 0 0 1px var(--borde)}.no{background:none;color:#ff9a9d;box-shadow:inset 0 0 0 1px var(--brasa)}button:disabled{opacity:.55}
+.texto{min-height:44px;background:none;color:var(--ceniza);font-weight:500;text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--alma);outline-offset:3px}
+.orden{padding:16px;border:1px solid var(--borde);border-radius:4px;background:var(--piedra);text-align:center;font-size:1.5rem}.orden code{color:var(--oro)}
+.codigo{font:700 clamp(3rem,17vw,4.4rem)/1 ui-monospace,Consolas,monospace;letter-spacing:.08em;text-align:center;color:var(--oro);font-variant-numeric:tabular-nums}
+progress{appearance:none;width:100%;height:5px;border:0;border-radius:3px;overflow:hidden;background:#2f2932}progress::-webkit-progress-bar{background:#2f2932}progress::-webkit-progress-value{background:var(--ambar)}progress::-moz-progress-bar{background:var(--ambar)}
+.numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.numeros button{min-height:104px;padding:0;font-size:2.6rem;font-variant-numeric:tabular-nums}
+.error{color:#ff9a9d}.bien{color:var(--alma)}.luz{display:flex;align-items:center;gap:10px}.luz::before{content:"";width:11px;height:11px;flex:none;border-radius:50%;background:var(--alma)}.luz.mal::before{background:var(--brasa)}
